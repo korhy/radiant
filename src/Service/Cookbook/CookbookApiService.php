@@ -96,6 +96,12 @@ final class CookbookApiService
      */
     public function getRecipes(int $page = 1, int $itemsPerPage = 10, array $filters = []): array
     {
+        // The API filters `category` with an IriFilter: a bare id fails the IRI
+        // conversion and the filter breaks, so the IRI is built here.
+        if (isset($filters['category'])) {
+            $filters['category'] = '/api/'.$this->apiVersion.'/categories/'.(int) $filters['category'];
+        }
+
         $this->logger->info('Fetching recipes', ['page' => $page, 'itemsPerPage' => $itemsPerPage, 'filters' => $filters]);
 
         $query = http_build_query([
