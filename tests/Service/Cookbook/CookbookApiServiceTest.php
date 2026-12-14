@@ -67,6 +67,25 @@ final class CookbookApiServiceTest extends TestCase
         self::assertSame(2, $client->getRequestsCount(), 'Un login puis un appel métier.');
     }
 
+    public function testTheCategoryFilterIsSentAsAnIri(): void
+    {
+        $requestedUrl = null;
+
+        [$service] = $this->service([
+            self::json(['token' => 'jwt-1']),
+            function (string $method, string $url) use (&$requestedUrl): MockResponse {
+                $requestedUrl = $url;
+
+                return self::json(['member' => []]);
+            },
+        ]);
+
+        $service->getRecipes(1, 10, ['category' => 3]);
+
+        parse_str((string) parse_url((string) $requestedUrl, PHP_URL_QUERY), $query);
+        self::assertSame('/api/v1/categories/3', $query['category'] ?? null);
+    }
+
     /**
      * The core of the contract: a 401 must drop the cached JWT, re-authenticate
      * and replay the request — exactly once.

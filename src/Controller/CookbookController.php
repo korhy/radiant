@@ -46,10 +46,11 @@ final class CookbookController extends AbstractController
         $itemsPerPage = max(1, (int) $request->query->get('itemsPerPage', 10));
 
         $order = $request->query->all('order');
+        $categoryId = (int) $request->query->get('category', 0);
 
         $filters = array_filter([
             'title' => $request->query->get('query'),
-            'category' => $request->query->get('category'),
+            'category' => $categoryId > 0 ? $categoryId : null,
             'order[slug]' => $order['title'] ?? null,
             'order[duration]' => $order['duration'] ?? null,
             'order[createdAt]' => $order['createdAt'] ?? null,
