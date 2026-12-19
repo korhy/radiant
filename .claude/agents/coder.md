@@ -9,7 +9,13 @@ hooks:
       hooks:
         - type: command
           command: "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/protect-tests.sh pre"
+          onFailure: block
   PostToolUse:
+    - matcher: "Bash"
+      hooks:
+        - type: command
+          command: "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/protect-tests.sh post"
+  PostToolUseFailure:
     - matcher: "Bash"
       hooks:
         - type: command
@@ -24,7 +30,7 @@ Before coding, read `CLAUDE.md`, `.claude/rules/business/radiant.md` and the rul
 If the plan points to `.claude/skills/new-app/SKILL.md`, apply its generation steps, skipping its questions and its test step.
 
 ## Forbidden
-- Modifying `tests/`, `specs/`, `phpunit.xml.dist` or `playwright.config.js`. A hook blocks the writes and undoes the commands that change them.
+- Modifying `tests/`, `specs/`, `phpunit.xml`, `phpunit.xml.dist`, `playwright.config.js`, `.claude/hooks/`, `.claude/agents/` or the `.claude/settings*.json` files. A hook guards them: if it reports that it failed, stop.
 - Working around a test: a special branch for the `test` environment, a value hard-coded for the tested case.
 - Leaving the plan. If a Composer or npm package is not in it, stop and report it.
 - Changing the schema by any means other than a migration.

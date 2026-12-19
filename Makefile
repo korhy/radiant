@@ -136,16 +136,20 @@ phpunit: ## Run the test suite (use TEST=path for a subset)
 e2e: ## Run the Playwright suite (accessibility, both themes) — starts its own servers
 	npx playwright test
 
+.PHONY: test-hooks
+test-hooks: ## Test the Claude Code hooks on a throwaway project (host, needs jq and rsync)
+	./tests/hooks/protect-tests.sh
+
 .PHONY: ci
 ci: php-cs-fixer twig-cs-fixer phpstan phpunit ## Run the CI job `ci` (the job `e2e` is `make e2e`)
 
 ## —— Dependencies (run on the host, read-only) ——————————————————————
 .PHONY: outdated
-outdated: ## List available Composer and npm updates
+outdated: ## List available Composer and npm updates (informative: always exits 0)
 	-composer outdated --direct
 	-$(NPM) outdated
 
 .PHONY: audit
-audit: ## List known vulnerabilities, Composer and npm
+audit: ## List known vulnerabilities, Composer and npm (informative: always exits 0)
 	-composer audit --locked
 	-$(NPM) audit

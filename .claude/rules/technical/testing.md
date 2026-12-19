@@ -19,6 +19,7 @@ paths:
 - `tests/Smoke/PublicRoutesTest.php` — public routes, the `_icon_<slug>` contract, JSON endpoints.
 - `tests/Smoke/AccessibilityTest.php` — accessibility invariants of the public pages.
 - `tests/e2e/` — Playwright + axe.
+- `tests/hooks/` — the Claude Code hooks, on a throwaway project: `make test-hooks`, not run by CI.
 
 `.env.test` sets `DATABASE_URL` (SQLite) and `MAILER_DSN`: **`.env.local` is not loaded in the `test`
 environment**, which is what keeps the tests off the dev database and the real mailer.

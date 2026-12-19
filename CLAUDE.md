@@ -165,8 +165,9 @@ make lint            # all three linters
 make phpunit         # run the PHPUnit suite (TEST=path for a subset)
 make e2e             # Playwright + axe: accessibility of the public pages, both themes
 make ci              # the CI job `ci`: linters + PHPUnit (the job `e2e` is `make e2e`)
-make outdated        # available Composer and npm updates
-make audit           # known vulnerabilities, Composer and npm
+make test-hooks      # test the Claude Code hooks (host, needs jq and rsync)
+make outdated        # available Composer and npm updates (always exits 0)
+make audit           # known vulnerabilities, Composer and npm (always exits 0)
 make db-migration    # generate a migration (review the SQL!)
 make db-migrate      # apply pending migrations
 make psql            # psql shell on the dev database

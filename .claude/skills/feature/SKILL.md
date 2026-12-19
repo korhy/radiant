@@ -26,7 +26,8 @@ Artifacts live in `specs/NNN-slug/`, committed with the code: `spec.md` (what an
 ## Phases
 
 **0 — Setup.** On `main`, create `feat/<slug>`; on an unrelated branch, stop and ask. Look for an
-existing `specs/` folder for this feature and resume it; otherwise take the next free number.
+existing `specs/` folder for this feature and resume it; otherwise take the highest existing
+number + 1.
 
 **1 — `spec.md`.** The need verbatim, user stories with Given / When / Then scenarios, edge cases,
 numbered testable requirements (`FR-1`…), out of scope. No technology.
@@ -47,8 +48,9 @@ templates, migrations, documents to update, implementation order. Plus:
 
 **4 — Failing tests → `test-writer`.** Every planned ID has a test, red for the right reason.
 
-**5 — Code → `coder`.** A hook keeps it away from `tests/` and `specs/`. If it says a test is wrong,
-stop and ask the user. Leave `tests/` and `specs/` alone while it runs: the hook would undo you.
+**5 — Code → `coder`.** A hook keeps it away from `tests/`, `specs/` and the agent
+files. If it says a test is wrong, stop and ask the user. Leave those files alone while it runs: the
+hook would undo you.
 
 **6 — Review → `reviewer`**, and **`a11y-auditor`** as soon as a template, a style or a Stimulus
 controller changed. They are read-only, but both run the test suites: launch them one after the
