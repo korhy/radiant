@@ -62,7 +62,8 @@ comment you added and ask what it teaches that the code does not.
 ## French — the words users read
 
 Labels, buttons, headings, validation messages and emails are **French**, authored inline in the
-Twig templates. `translations/` holds **no catalogue** today, even though `default_locale` is `en`.
+Twig templates. `translations/` holds **no catalogue**: `default_locale: fr` only selects the
+messages shipped by Symfony and EasyAdmin.
 Introducing i18n is a decision of its own — don't start it as a side effect of another change.
 
 ## Renaming

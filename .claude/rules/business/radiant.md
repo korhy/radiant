@@ -94,8 +94,8 @@ network. Cookbook does not have to be running — when it is down the client rai
 - **JSON endpoints** are plain controller actions returning `JsonResponse` (`cookbook_recipes_json`,
   `motus_guess`) — there is no API Platform here.
 - **Language**: code identifiers are **English** (see [naming.md](../technical/naming.md)); the UI is
-  **French, hardcoded in the templates**. `translations/` holds no catalogue even though
-  `default_locale` is `en`. Don't introduce translation keys as a side effect of another change —
+  **French, hardcoded in the templates**. `translations/` holds no catalogue:
+  `default_locale: fr` only selects the messages shipped by Symfony and EasyAdmin. Don't introduce translation keys as a side effect of another change —
   that's a deliberate decision to take on its own.
 - **Commits follow Conventional Commits** and are load-bearing: `release.yml` parses the subject to
   auto-tag semver. See [deployment.md](../technical/deployment.md).
@@ -105,7 +105,6 @@ network. Cookbook does not have to be running — when it is down the client rai
 - **`|raw` sans assainissement** sur la description des projets et des expériences
   (`templates/portfolio/section/`). Le contenu vient de l'administration, mais la règle de
   [security.md](../technical/security.md) demande `symfony/html-sanitizer`.
-- **Les messages de validation s'affichent en anglais** (`default_locale: en`) sur un site français.
 - **Les colonnes JSON `tags`** emballent le tableau dans une clé `tags` redondante.
 - **Accessibilité** : repli `prefers-reduced-motion` posé sur la navigation seulement (manquent le
   défilement animé de `base.html.twig` et les autres transitions), pas de lien d'évitement, et la fiche recette (`/app/cookbook/recipe/{id}`) manque à
