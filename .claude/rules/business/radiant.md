@@ -22,7 +22,7 @@ quality on display matters as much as the feature itself.
   grid and the "Behind the scenes" drawer. `slug` is unique; `position` orders the grid
   (`AppRepository::findAllOrderedByPosition()`); `route` holds a **Symfony route name**, resolved
   with `path()` in Twig.
-- **Experience** (`company`, `position`, `description`, `url`, `startDate`, `endDate`, `tags`) —
+- **Experience** (`company`, `position`, `description`, `startDate`, `endDate`, `tags`) —
   a CV entry.
 - **SiteContent** (`aboutText`, `cvFile`/`cvFileName`/`cvOriginalName`, `updatedAt`) — **une seule
   ligne**, amorcée par migration. Porte le paragraphe « À propos » de la page d'accueil, marqueurs
