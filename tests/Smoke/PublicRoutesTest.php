@@ -73,6 +73,8 @@ final class PublicRoutesTest extends WebTestCase
         yield 'contact' => ['/contact'];
         yield 'mentions légales' => ['/mentions-legales'];
         yield 'connexion' => ['/login'];
+        yield 'robots' => ['/robots.txt'];
+        yield 'plan du site' => ['/sitemap.xml'];
     }
 
     /**
@@ -96,6 +98,38 @@ final class PublicRoutesTest extends WebTestCase
             1,
             $crawler->filter('a[href="/app/taquin"] svg')->count(),
             'La tuile doit rendre son partiel d\'icône.'
+        );
+    }
+
+    public function testTheSitemapListsThePagesAndTheAppsOnTheProductionDomain(): void
+    {
+        $this->seedStreamDeckTile('taquin', 'taquin');
+
+        $this->client->request('GET', '/sitemap.xml');
+
+        self::assertResponseHeaderSame('Content-Type', 'text/xml; charset=UTF-8');
+        $sitemap = new \SimpleXMLElement((string) $this->client->getResponse()->getContent());
+        $locations = [];
+        foreach ($sitemap->url as $url) {
+            $locations[] = (string) $url->loc;
+        }
+
+        self::assertSame([
+            'https://clementboudinel.fr/',
+            'https://clementboudinel.fr/contact',
+            'https://clementboudinel.fr/mentions-legales',
+            'https://clementboudinel.fr/app/taquin',
+        ], $locations);
+    }
+
+    public function testRobotsPointsToTheSitemap(): void
+    {
+        $this->client->request('GET', '/robots.txt');
+
+        self::assertResponseHeaderSame('Content-Type', 'text/plain; charset=UTF-8');
+        self::assertStringContainsString(
+            'Sitemap: https://clementboudinel.fr/sitemap.xml',
+            (string) $this->client->getResponse()->getContent(),
         );
     }
 
