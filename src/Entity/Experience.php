@@ -128,12 +128,14 @@ class Experience
 
     public function getJsonTags(): ?string
     {
-        return json_encode($this->tags, JSON_PRETTY_PRINT);
+        return null === $this->tags ? null : json_encode($this->tags, JSON_PRETTY_PRINT);
     }
 
-    public function setJsonTags(string $jsonTags): static
+    public function setJsonTags(?string $jsonTags): static
     {
-        $this->tags = json_decode($jsonTags, true);
+        $decoded = json_decode((string) $jsonTags, true);
+        // A malformed value never reaches the database: TagsJson rejects the form.
+        $this->tags = \is_array($decoded) ? $decoded : null;
 
         return $this;
     }

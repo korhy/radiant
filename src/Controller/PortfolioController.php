@@ -27,7 +27,7 @@ final class PortfolioController extends AbstractController
 
         return $this->render('portfolio/layout.html.twig', [
             'experiences' => $experienceRepository->findAllOrderedByStartDate(),
-            'projects' => $personalProjectRepository->findAll(),
+            'projects' => $personalProjectRepository->findAllOrderedByCreation(),
             'apps' => $appRepository->findAllOrderedByPosition(),
             'site_content' => $siteContent,
             'about_segments' => $highlightParser->parse(trim((string) $siteContent?->getAboutText())),

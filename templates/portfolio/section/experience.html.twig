@@ -6,25 +6,27 @@
         {% for experience in experiences %}
             <li class="mb-12">
                 <div class="lg:flex lg:justify-between lg:gap-1">
-                    <header class="sm:col-span-2 lg:w-1/5 lg:flex-col">
+                    <header class="lg:w-1/5">
                         {{ months[experience.startDate|date('n') - 1] }} {{ experience.startDate|date('Y') }}
                         -
                         {{ experience.endDate ? months[experience.endDate|date('n') - 1] ~ ' ' ~ experience.endDate|date('Y') : 'maintenant' }}
                     </header>
-                    <div class="sm:col-span-6 lg:w-4/5 lg:flex-col">
+                    <div class="lg:w-4/5">
                         <h3 class="font-medium leading-snug text-content-high">{{ experience.position }}
                             -
                             {{ experience.company }}</h3>
                         <p class="mt-2 text-sm leading-normal">
                             {{ experience.description|raw }}
                         </p>
-                        <ul class="mt-2 flex flex-wrap">
-                            {% for tag in experience.tags.tags %}
-                                <li class="mr-1.5 mt-2">
-                                    <twig:Badge variant="outline" class="border-2 border-brand-light px-3 py-1 leading-5 text-brand-fg">{{ tag }}</twig:Badge>
-                                </li>
-                            {% endfor %}
-                        </ul>
+                        {% if experience.tags.tags is defined and experience.tags.tags is not empty %}
+                            <ul class="mt-2 flex flex-wrap">
+                                {% for tag in experience.tags.tags %}
+                                    <li class="mr-1.5 mt-2">
+                                        <twig:Badge variant="outline" class="border-2 border-brand-light px-3 py-1 leading-5 text-brand-fg">{{ tag }}</twig:Badge>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
                     </div>
                 </div>
             </li>

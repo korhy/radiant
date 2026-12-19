@@ -33,7 +33,7 @@ Three edits, all required — a CRUD controller with no menu entry is unreachabl
 
 ## The JSON-column textarea pattern (deliberate — don't refactor it away)
 
-`App` and `Experience` carry JSON columns (`techStack`, `challenges`, `improvements`, `resources`,
+`App`, `Experience` and `PersonalProject` carry JSON columns (`techStack`, `challenges`, `improvements`, `resources`,
 `tags`). EasyAdmin has no first-class editor for them, so each entity exposes a **string accessor
 pair** used only by the admin:
 
@@ -46,6 +46,8 @@ TextareaField::new('jsonTechStack')
 - **`setHelp()` documents the expected shape** — it is the only contract the author sees. When you
   change the structure a template consumes, update the help string in the same change, or the next
   edit through the admin will silently produce data the drawer can't render.
+- **Validate on the form field**, not on the entity: the setter turns malformed JSON into `null`, so
+  only the submitted text can be checked. `tags` uses `App\Validator\TagsJson`.
 - These accessors exist **for EasyAdmin**. Application code reads the typed property, never the
   string accessor.
 

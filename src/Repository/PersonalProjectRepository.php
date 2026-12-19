@@ -17,4 +17,12 @@ final class PersonalProjectRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, PersonalProject::class);
     }
+
+    /**
+     * @return PersonalProject[]
+     */
+    public function findAllOrderedByCreation(): array
+    {
+        return $this->findBy([], ['id' => 'ASC']);
+    }
 }
