@@ -202,13 +202,15 @@ patch, `type!:` the major. Commit subjects are load-bearing; write them delibera
 │   ├── Entity/                 # Doctrine entities
 │   ├── Form/Type/              # form types
 │   ├── Repository/             # every Doctrine query lives here
-│   └── Service/                # business logic, by domain (Cookbook, Motus)
+│   └── Service/                # business logic, by domain (Contact, Content, Cookbook, Motus)
 ├── templates/
 │   ├── app/                    # one directory per mini-app
 │   ├── components/             # shadcn kit components + underscore-prefixed partials
 │   ├── contact/ email/ legal/ security/
 │   └── portfolio/              # homepage layout, header, sections, footer
 ├── tests/
+│   ├── Controller/             # pages and forms, through the HTTP client
+│   ├── e2e/                    # Playwright + axe, both themes
 │   ├── Service/                # unit tests
 │   └── Smoke/                  # public routes and accessibility
 ├── compose.yaml                # Docker services
