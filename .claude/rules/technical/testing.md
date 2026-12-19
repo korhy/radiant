@@ -93,7 +93,8 @@ BASE_URL=http://localhost:8080 npx playwright test   # audit an already-running 
   API (`tests/e2e/cookbook-api-stub.php`). Without the stub the recipe list renders its degraded
   state and no card is ever audited.
 - **Its database is its own** (`var/e2e.db`), built and seeded by `tests/e2e/global-setup.js`. One
-  Stream Deck tile is inserted so the homepage exercises the dynamic `_icon_<slug>` include.
+  row is inserted per homepage section: **a new section or table needs its row there**, or axe audits
+  a page without it. Every page must answer 200 before it is audited.
 - **Add a page to `PAGES`** when a route becomes public.
 
 For anything else — exploratory UI verification, a one-off screenshot, reproducing a JS bug — use

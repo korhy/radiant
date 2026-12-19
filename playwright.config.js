@@ -11,7 +11,9 @@ import { defineConfig, devices } from '@playwright/test';
  * on :8080, or a deployed environment).
  */
 const baseURL = process.env.BASE_URL || 'http://127.0.0.1:8000';
-const cookbookApiUrl = 'http://127.0.0.1:8001';
+// Not 8001: the real Cookbook stack publishes it, and `reuseExistingServer` would silently
+// audit the pages against that API instead of the stub.
+const cookbookApiUrl = 'http://127.0.0.1:8099';
 
 export default defineConfig({
     testDir: './tests/e2e',
@@ -32,7 +34,7 @@ export default defineConfig({
         ? undefined
         : [
               {
-                  command: `php -S 127.0.0.1:8001 ${process.cwd()}/tests/e2e/cookbook-api-stub.php`,
+                  command: `php -S 127.0.0.1:8099 ${process.cwd()}/tests/e2e/cookbook-api-stub.php`,
                   url: `${cookbookApiUrl}/api/v1/categories`,
                   reuseExistingServer: !process.env.CI,
                   stdout: 'ignore',
@@ -52,6 +54,9 @@ export default defineConfig({
                       // Debug off: the profiler slows every response and injects a toolbar
                       // that axe would then report on.
                       APP_DEBUG: '0',
+                      // The Symfony CLI overrides DATABASE_URL with the running Compose database.
+                      // A project name matching no container keeps it on SQLite.
+                      COMPOSE_PROJECT_NAME: 'radiant_e2e',
                       DATABASE_URL: 'sqlite:///%kernel.project_dir%/var/e2e.db',
                       COOKBOOK_API_URL: cookbookApiUrl,
                       COOKBOOK_API_VERSION: 'v1',
