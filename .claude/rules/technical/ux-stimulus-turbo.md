@@ -1,5 +1,5 @@
 ---
-description: Decision tree — Stimulus vs Turbo, manual controller registration, and how to wrap JS libraries.
+description: Stimulus only (no Turbo, no Live Components), manual controller registration, and how to wrap JS libraries.
 paths:
   - "**/assets/**/*.js"
   - "**/templates/**/*.twig"
@@ -10,9 +10,8 @@ paths:
 
 ## ⚠️ Controllers are registered BY HAND
 
-This project does **not** use Stimulus auto-discovery, and `assets/controllers.json` no longer
-exists. Every application controller is imported and registered explicitly in
-`assets/bootstrap.js`:
+This project does **not** use Stimulus auto-discovery. Every application controller is imported and
+registered explicitly in `assets/bootstrap.js`:
 
 ```js
 import MotusController from './controllers/motus_controller.js';
@@ -21,8 +20,6 @@ app.register('motus', MotusController);
 ```
 
 **A controller file that isn't registered there simply never runs — silently, with no console error.**
-Ce n'est pas théorique : `hello_controller.js` et `recipe_chat_controller.js` sont restés morts dans
-`assets/controllers/` jusqu'à leur suppression le 2026-08-19.
 
 So creating a Stimulus controller is always **two** edits: the controller file, **and** the import +
 `app.register()` line in `bootstrap.js`. Verify by loading the page, not by reading the file.
@@ -30,32 +27,26 @@ So creating a Stimulus controller is always **two** edits: the controller file, 
 The `data-controller` identifier is `kebab-case` (`app-detail-drawer`) while the file is `snake_case`
 (`app_detail_drawer_controller.js`) — the mapping is manual, so it must match what you register.
 
-## Decision tree
+## What is available
 
-**Two** layers are available here, not three.
-
-### 1. Stimulus — client-side behaviour, no server round-trip
+### Stimulus — client-side behaviour
 Use it for DOM interaction driven by the browser: puzzle state, keyboard input, drag, toggles,
 observers, `fetch` against a JSON endpoint.
 
-All four live controllers are this shape:
+The existing controllers:
 - `taquin` — board state and tile moves, entirely client-side.
 - `motus` — grid rendering, key handling, `fetch` to `motus_guess` for validation.
 - `cookbook` — filters, sorting and IntersectionObserver infinite scroll against
   `cookbook_recipes_json`.
-- `app-detail-drawer` — open/close of the shared drawer.
+- `app-detail-drawer` — the tab bar of the shared drawer.
+- `dialog` — the kit's controller behind `<twig:Dialog>`.
 
 Conventions to match: `static targets` / `static values`, ES **private fields** (`#observer`,
 `#debounceTimer`, `#loading`) for internal state, and cleanup in `disconnect()` — an
-IntersectionObserver ou un timer laissé en vie fuit dès que le contrôleur est reconnecté.
+IntersectionObserver or a timer left alive leaks as soon as the controller reconnects.
 
-### 2. ❌ Turbo n'est plus installé
-`symfony/ux-turbo` a été retiré le **2026-08-19** : il était déclaré dans `composer.json` et
-`controllers.json`, mais `bootstrap.js` enregistre Stimulus à la main sans `stimulus-bridge`, donc
-`controllers.json` n'était jamais lu et `@hotwired/turbo` n'a jamais figuré dans `package.json`.
-Le bundle ne l'a donc jamais chargé. La navigation est un rechargement de page classique.
-
-Nettoyer malgré tout dans `disconnect()` (observers, timers) reste la bonne pratique.
+### ❌ Turbo is not installed
+Navigation is a full page load. Don't write `<turbo-frame>`, `data-turbo-*` or Turbo events.
 
 ### ❌ Live Components are not available
 `symfony/ux-live-component` is **not installed**. Don't reach for `#[AsLiveComponent]`, `data-live-*`

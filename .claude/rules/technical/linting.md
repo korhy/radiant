@@ -28,8 +28,8 @@ container for you, so bring the stack up with `make up` first.
 | all three at once | `make lint` | — |
 | before a commit | `make ci` | — |
 
-**`make ci` runs exactly what `.github/workflows/ci.yml` runs** — php-cs-fixer, twig-cs-fixer,
-PHPStan, PHPUnit. If it passes locally, CI passes.
+**`make ci` runs the CI job `ci`** — php-cs-fixer, twig-cs-fixer, PHPStan, PHPUnit. The workflow has a
+second gate, the job `e2e`: run `make e2e` as well when a template, a style or JavaScript changed.
 
 > **Why `make phpstan` isn't just `vendor/bin/phpstan analyse`.** The container's PHP is capped at
 > **128M** and PHPStan's parallel workers exhaust it, failing with `Child process error (exit code
@@ -49,7 +49,7 @@ Autofix the mechanical issues instead of hand-editing whitespace.
 
 ## ⚠️ Remaining gap — JS and CSS have no automated gate
 
-Twig is covered since twig-cs-fixer landed, but there is still **no ESLint, no Prettier, no
+There is **no ESLint, no Prettier, no
 stylelint**, and `package.json` declares no lint script. Nothing checks `assets/**/*.js` or
 `assets/styles/*.css` — CI will happily go green on sloppy JS.
 
@@ -57,7 +57,8 @@ Consequences for how you work:
 - Changes to JS/CSS need **deliberate manual review**; you cannot lean on a linter.
 - Match the surrounding file's style by hand (the Stimulus controllers use ES private fields and are
   inconsistent about semicolons — follow the file you're in, don't reformat it wholesale).
-- Verify front-end changes by **loading the page**, not by trusting the build.
+- Verify front-end changes by **loading the page**, not by trusting the build. `make e2e` catches
+  accessibility regressions, not style or behaviour.
 
 Closing this gap means adding **ESLint** + **Prettier** configs, `lint`/`format` npm scripts, and a
 `javascript` job in `ci.yml`. Worthwhile, but a change of its own — propose it, don't smuggle it into

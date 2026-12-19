@@ -27,8 +27,8 @@ quality on display matters as much as the feature itself.
 - **SiteContent** (`aboutText`, `cvFile`/`cvFileName`/`cvOriginalName`, `updatedAt`) — **une seule
   ligne**, amorcée par migration. Porte le paragraphe « À propos » de la page d'accueil, marqueurs
   `**…**` compris, et le CV proposé au téléchargement. `#[Vich\Uploadable]`, mapping `cv` ; le binaire
-  vit sous `public/documents/CV/`, **ignoré par git** — c'est ce qui le fait survivre au
-  `reset --hard` du déploiement. Lire la ligne par `SiteContentRepository::findCurrent()`, jamais
+  vit sous `public/documents/CV/`, **ignoré par git** et monté
+  sur un volume persistant en production. Lire la ligne par `SiteContentRepository::findCurrent()`, jamais
   autrement ; `NEW` et `DELETE` restent désactivées dans le CRUD.
 - **PersonalProject** (`name`, `description`, `url`, `file`/`fileName`, `tags`, `updatedAt`) —
   `#[Vich\Uploadable]`, mapping `personal_projects`; the binary lives on the server filesystem
@@ -85,8 +85,8 @@ network. Cookbook does not have to be running — when it is down the client rai
   `motus`, `motus_guess`, `contact`, `legal`. Only `app_login`/`app_logout` keep the `app_` prefix
   inherited from `make:auth`. Follow the surrounding controller rather than inventing a scheme.
 - **Controllers** live flat in `src/Controller`, except the EasyAdmin ones under
-  `src/Controller/Admin`. Un contrôleur par mini-app depuis le 2026-08-19 : `TaquinController`,
-  `MotusController`, `CookbookController` — `ApplicationController` les agrégeait tous.
+  `src/Controller/Admin`. One controller per mini-app: `TaquinController`, `MotusController`,
+  `CookbookController`.
 - **Services** go under `src/Service/<Domain>/`, stateless where possible (`MotusService` is a
   good model: a private word list, pure functions, no state).
 - **Templates**: `templates/app/<slug>/` per mini-app, `templates/portfolio/**` for the homepage
@@ -100,28 +100,21 @@ network. Cookbook does not have to be running — when it is down the client rai
 - **Commits follow Conventional Commits** and are load-bearing: `release.yml` parses the subject to
   auto-tag semver. See [deployment.md](../technical/deployment.md).
 
-## Notes / known rough edges (improve, don't propagate)
+## Known rough edges (improve, don't propagate)
 
-L'audit du 2026-08-18 (`docs/audit/audit-2026-08-18.md`) a traité les étapes 0 à 4. Ce qui reste :
-
-- **La carte recette est écrite deux fois** — en Twig et en littéral JS dans
-  `cookbook_controller.js` —, et cette version JS interpole les champs de l'API sans échappement.
-- **Le formulaire de contact** part avec l'adresse du visiteur en `From` (SPF/DKIM), et n'a ni
-  rate limiting ni anti-spam.
+- **`|raw` sans assainissement** sur la description des projets et des expériences
+  (`templates/portfolio/section/`). Le contenu vient de l'administration, mais la règle de
+  [security.md](../technical/security.md) demande `symfony/html-sanitizer`.
+- **Le formulaire de contact** n'a ni rate limiting ni anti-spam.
 - **Les messages de validation s'affichent en anglais** (`default_locale: en`) sur un site français.
 - **Les colonnes JSON `tags`** emballent le tableau dans une clé `tags` redondante.
-- **Le CV hérité est encore versionné.** `public/documents/CV/CV_Clement_BOUDINEL_Fullstack_PHP-Symfony.pdf`
-  amorce `SiteContent.cvFileName` et doit le rester tant qu'aucun CV n'a été déposé depuis
-  l'administration en production : le déploiement remet l'arbre à l'état de `main` **avant** de jouer
-  les migrations, donc le retirer plus tôt laisserait la ligne pointer sur un fichier absent. Une
-  fois un dépôt fait, **le retirer du dépôt par un commit dédié** — sinon le `reset --hard` le
-  restaure et il reste accessible à son ancienne URL. Contexte : `specs/008-editable-about-cv/research.md`, R4.
+- **Accessibilité** : repli `prefers-reduced-motion` posé sur la navigation seulement (manquent le
+  défilement animé de `base.html.twig` et les autres transitions), pas de lien d'évitement, et la fiche recette (`/app/cookbook/recipe/{id}`) manque à
+  la passe axe.
+- **Le CV hérité est encore versionné** :
+  `public/documents/CV/CV_Clement_BOUDINEL_Fullstack_PHP-Symfony.pdf` amorce
+  `SiteContent.cvFileName`. Le garder tant qu'aucun CV n'a été déposé depuis l'administration en
+  production, puis le retirer par un commit dédié. Contexte :
+  `specs/008-editable-about-cv/research.md`, R4.
 
-Ce qui a été corrigé et ne doit pas être re-signalé : `declare(strict_types=1)` (imposé par
-php-cs-fixer), la casse des propriétés d'entité, la typo `$projetcs`, le code mort (AssetMapper,
-Platform.sh, contrôleurs Stimulus non enregistrés), l'accessibilité des mini-apps, l'absence de
-tests, l'absence de gate Twig (twig-cs-fixer depuis le 2026-08-19), et les failles de dépendances
-(constat **S9**, `composer audit` à 0 depuis la montée Symfony 7.4). Étapes 5 à 7 closes
-le 2026-08-20 : Tailwind 4, tokens, thème clair, kit shadcn, le README refait à partir du dépôt,
-puis la composantisation de l'en-tête de section, de la pastille de tag et du ⓘ d'aide
-(`SectionHeader`, `Badge`, `InfoDisclosure`). **DU1** reste seul ouvert.
+Corriger un point, c'est aussi le retirer de cette liste.

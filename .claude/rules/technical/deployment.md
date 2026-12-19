@@ -5,14 +5,13 @@ paths:
   - "**/.github/workflows/**"
   - "**/docker/**"
   - "**/compose*.yaml"
-  - "**/.platform*"
 ---
 
 # Deployment, CI & releases
 
 Two workflows in `.github/workflows/`: **CI** (`ci.yml`, which also builds and pushes the
 production image) and **Release** (`release.yml`). Production runs on **Coolify**, pulling the
-image CI pushes — see [docs/deploy/coolify.md](../../docs/deploy/coolify.md) for the full resource
+image CI pushes — see [docs/deploy/coolify.md](../../../docs/deploy/coolify.md) for the full resource
 configuration.
 
 ## CI (`ci.yml`)
@@ -32,7 +31,7 @@ ghcr.io/korhy/radiant/frankenphp:<commit-sha>
 
 A broken commit on `main` therefore never produces a new `latest`. **Coolify pulls this image** —
 it does not build from the Dockerfile itself. See
-[docs/deploy/coolify.md](../../docs/deploy/coolify.md).
+[docs/deploy/coolify.md](../../../docs/deploy/coolify.md).
 
 ## Release (`release.yml`) — commit subjects set the version
 
@@ -94,8 +93,3 @@ Runs on **every** container start, before binding `:8080`:
    (`SiteContent::$cvFileName`, `PersonalProject::$fileName`); a file on disk under any other name
    is invisible to the app and 404s. Always upload through the admin (`/admin`), which keeps the
    filename and the DB row in sync.
-
-## Inactive paths
-- **`.platform.app.yaml` / `.platform/`** (Platform.sh) are legacy and unused.
-
-Touching it without a decision is wasted work; say so rather than "fixing" it silently.

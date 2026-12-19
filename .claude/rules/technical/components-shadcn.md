@@ -33,7 +33,7 @@ une dépendance figée.
   l'arrière-plan et le retour du focus. N'écrire que ce que le natif ne couvre pas.
 - **Ne pas dépouiller l'accessibilité du kit.** Les composants arrivent avec leurs `aria-*`, leur
   gestion du focus et leur câblage clavier. Un écran repris qui régresse en RGAA/EAA (WCAG 2.1 AA)
-  n'est pas livrable — liste de contrôle dans [frontend-twig.md](frontend-twig.md).
+  n'est pas livrable — voir [accessibility.md](accessibility.md).
 - **Le texte visible reste français ; les noms de composants et de props restent anglais** — voir
   [naming.md](naming.md).
 
@@ -109,6 +109,7 @@ silence. Quand le nom d'un composant du kit entre en collision avec un existant 
 Un partiel inclus par `include()` n'entre pas en collision : il se reprend en remplaçant l'appel.
 
 ## Voir aussi
-- Gabarits, partiels et accessibilité : [frontend-twig.md](frontend-twig.md)
+- Gabarits et partiels : [frontend-twig.md](frontend-twig.md)
+- Accessibilité : [accessibility.md](accessibility.md)
 - Tokens et utilitaires : [frontend-styling.md](frontend-styling.md)
 - Interactivité : [ux-stimulus-turbo.md](ux-stimulus-turbo.md)

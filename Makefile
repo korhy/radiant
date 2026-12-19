@@ -132,10 +132,24 @@ lint: php-cs-fixer twig-cs-fixer phpstan ## Run every linter (JS/CSS have no gat
 phpunit: ## Run the test suite (use TEST=path for a subset)
 	$(PHPUNIT) $(if $(TEST),$(TEST),)
 
-.PHONY: ci
+.PHONY: e2e
 e2e: ## Run the Playwright suite (accessibility, both themes) — starts its own servers
 	npx playwright test
 
-.PHONY: e2e
+.PHONY: test-hooks
+test-hooks: ## Test the Claude Code hooks on a throwaway project (host, needs jq and rsync)
+	./tests/hooks/protect-tests.sh
 
-ci: php-cs-fixer twig-cs-fixer phpstan phpunit ## Run exactly what .github/workflows/ci.yml runs
+.PHONY: ci
+ci: php-cs-fixer twig-cs-fixer phpstan phpunit ## Run the CI job `ci` (the job `e2e` is `make e2e`)
+
+## —— Dependencies (run on the host, read-only) ——————————————————————
+.PHONY: outdated
+outdated: ## List available Composer and npm updates (informative: always exits 0)
+	-composer outdated --direct
+	-$(NPM) outdated
+
+.PHONY: audit
+audit: ## List known vulnerabilities, Composer and npm (informative: always exits 0)
+	-composer audit --locked
+	-$(NPM) audit
