@@ -114,6 +114,19 @@ final class ContactControllerTest extends WebTestCase
         self::assertResponseStatusCodeSame(Response::HTTP_TOO_MANY_REQUESTS);
     }
 
+    public function testAnIpv6VisitorCannotResetTheLimitByChangingAddressInTheirNetwork(): void
+    {
+        $client = $this->createClientWithFreshLimiter();
+
+        $this->sendFiveMessages($client, ['HTTP_X_FORWARDED_FOR' => '2001:db8::1']);
+
+        $this->submitMessage($client, ['HTTP_X_FORWARDED_FOR' => '2001:db8::2']);
+        self::assertResponseStatusCodeSame(Response::HTTP_TOO_MANY_REQUESTS);
+
+        $this->submitMessage($client, ['HTTP_X_FORWARDED_FOR' => '2001:db8:0:1::1']);
+        self::assertResponseRedirects('/contact');
+    }
+
     /**
      * The counters live in a file cache that outlives the test run.
      */
