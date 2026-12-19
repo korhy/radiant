@@ -10,6 +10,17 @@
     {{ encore_entry_link_tags('app') }}
     {% endblock %}
     <title>{% block title %}Clément BOUDINEL{% endblock %}</title>
+    {% if block('meta_description') is defined %}
+        <meta name="description" content="{{ block('meta_description') }}">
+        <meta property="og:description" content="{{ block('meta_description') }}">
+    {% endif %}
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Clément BOUDINEL">
+    <meta property="og:title" content="{{ block('title') }}">
+    <meta property="og:url" content="{{ site_url ~ app.request.pathInfo }}">
+    <meta property="og:image" content="{{ site_url ~ asset('images/moi.jpeg') }}">
+    <meta property="og:image:alt" content="Portrait de Clément BOUDINEL">
     <link rel="icon" href="{{ asset('images/favicon.svg') }}" />
 </head>
 

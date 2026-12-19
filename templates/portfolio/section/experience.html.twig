@@ -1,3 +1,5 @@
+{# Twig's `date` filter always prints English month names. #}
+{% set months = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'] %}
 <section id="experience" class="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24">
     <twig:SectionHeader title="Expérience" />
     <ol>
@@ -5,9 +7,9 @@
             <li class="mb-12">
                 <div class="lg:flex lg:justify-between lg:gap-1">
                     <header class="sm:col-span-2 lg:w-1/5 lg:flex-col">
-                        {{ experience.startDate|date('M Y') }}
+                        {{ months[experience.startDate|date('n') - 1] }} {{ experience.startDate|date('Y') }}
                         -
-                        {{ experience.endDate ? experience.endDate|date('M Y') : 'maintenant' }}
+                        {{ experience.endDate ? months[experience.endDate|date('n') - 1] ~ ' ' ~ experience.endDate|date('Y') : 'maintenant' }}
                     </header>
                     <div class="sm:col-span-6 lg:w-4/5 lg:flex-col">
                         <h3 class="font-medium leading-snug text-content-high">{{ experience.position }}
