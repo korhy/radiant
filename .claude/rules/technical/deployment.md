@@ -48,6 +48,9 @@ So **Conventional Commits are not a style preference here — they drive version
 committed as `chore:` silently ships untagged; a typo fix committed as `feat:` bumps the minor.
 Write the subject deliberately.
 
+A commit already contained in a version gets no tag of its own. Two merges close together can run the job
+twice at once: the run whose push is refused fetches the tags and computes again.
+
 ## Docker — FrankenPHP (PHP 8.3 + Caddy)
 
 Everything lives under `docker/frankenphp/`, no nginx/php-fpm/Supervisor: FrankenPHP bundles Caddy
