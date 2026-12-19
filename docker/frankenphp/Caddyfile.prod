@@ -15,6 +15,20 @@
 		format json
 	}
 
+	header {
+		# 'unsafe-inline' is for styles only: Motus and EasyAdmin set `style` attributes.
+		# Scripts stay on 'self', which also covers the one Cloudflare adds under /cdn-cgi/.
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://api.clementboudinel.fr; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+		# api.clementboudinel.fr serves the recipe photos of Cookbook.
+		# This host only: subdomains are separate sites.
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		Permissions-Policy "camera=(), geolocation=(), microphone=()"
+		-X-Powered-By
+	}
+
 	# Readiness probe. The entrypoint runs migrations + cache warmup BEFORE
 	# binding :8080, so any served response already means the app is booted.
 	handle /healthz {
