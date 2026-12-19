@@ -18,6 +18,10 @@ l'image.
   SSL/TLS Cloudflare : **Full** (pas *Flexible* — boucle de redirection avec Coolify ; pas
   *Full strict* — exigerait un certificat déjà valide à l'origine avant même que Let's Encrypt ait
   tourné).
+- **Adresse des visiteurs** : la limite du formulaire de contact lit `X-Forwarded-For`, posé par le
+  proxy de Coolify, puis `CF-Connecting-IP` si la connexion vient de Cloudflare. Tenir à jour les
+  plages de `ContactRateLimiter` (<https://www.cloudflare.com/ips/>), et revoir ce service si un
+  proxy est ajouté ou retiré.
 - **Cookbook** n'est pas déployé sur ce VPS : `COOKBOOK_API_URL` pointe vers son URL publique, pas
   vers un nom de conteneur interne.
 

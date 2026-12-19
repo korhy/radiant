@@ -74,6 +74,8 @@
     /* ---- Alerte ---- */
     --danger: #dc2626;
     --danger-on: #ffffff;
+    /* Error text on a panel: `--danger` is a background, too dark to read there. */
+    --danger-fg: #fca5a5;
 
     /* ---- Formulaires ---- */
     --field: #374151;
@@ -147,6 +149,8 @@
         --brand-fg: var(--amber-ink);
         --brand-fg-em: var(--amber-ink-em);
 
+        --danger-fg: #b91c1c;
+
         --field: #f9fafb;
         --field-line: #78828f;
         --field-content: #111827;
@@ -218,6 +222,8 @@
     --color-brand-fg: var(--brand-fg);
     --color-brand-fg-em: var(--brand-fg-em);
     --color-brand-on: var(--brand-on);
+
+    --color-danger-fg: var(--danger-fg);
 
     --color-field: var(--field);
     --color-field-line: var(--field-line);

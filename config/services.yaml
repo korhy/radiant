@@ -4,7 +4,7 @@
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
-    # Shared links need absolute https URLs, and no trusted proxy is declared: behind one,
+    # Shared links need absolute https URLs, and the proxy is not trusted for the scheme:
     # absolute_url() may answer http.
     app.site_url: 'https://clementboudinel.fr'
     default_admin_email: admin@clementboudinel.fr

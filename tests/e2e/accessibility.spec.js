@@ -89,6 +89,17 @@ for (const colorScheme of ['light', 'dark']) {
             }
         });
 
+        test('the contact form stays conformant once rejected', async ({ page }) => {
+            await open(page, '/contact');
+            await page.fill('#contact_name', 'Ada Test');
+            await page.fill('#contact_email', 'ada@example.org');
+            await page.fill('#contact_message', 'court');
+            await page.click('#contact_submit');
+
+            await expect(page.locator('#contact_message_error1')).toBeVisible();
+            expect(await violationsOf(page)).toEqual([]);
+        });
+
         /**
          * The cards appended by the infinite scroll are the same markup as the first screen
          * (see specs/005-cookbook-card-component), but only an audit run after loading proves
