@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-/* Animations attendues par les composants du kit shadcn. */
+/* Animations the shadcn kit components expect. */
 @import 'tw-animate-css';
 
 /* Sources declared explicitly rather than left to auto-detection. `assets` is not
@@ -23,7 +23,7 @@
    Contrasts measured and recorded in specs/001-tailwind4-shadcn/light-theme.md.
    ========================================================================= */
 :root {
-    /* ---- Couleurs brutes ---- */
+    /* ---- Raw colours ---- */
     --amber: #faa734;
     --amber-light: #fcc175;
     --amber-strong: #e68a1a;
@@ -33,7 +33,7 @@
     --amber-ink: #a35c12;
     --amber-ink-em: #8a4f0f;
 
-    /* ---- Fonds ---- */
+    /* ---- Backgrounds ---- */
     --canvas: var(--night);
     /* Darkened from slate-700: at the light corner of the gradient, body text only
        reached 4.04:1. Deliberate deviation, see light-theme.md. */
@@ -54,7 +54,7 @@
        step rather than kept — deliberate deviation, see light-theme.md. */
     --content-min: #94a3b8;
 
-    /* ---- Traits ---- */
+    /* ---- Lines ---- */
     --line: #334155;
     --line-subtle: #1e293b;
     /* Border outlining a control: held at 3:1 (WCAG 1.4.11). */
@@ -71,13 +71,13 @@
        gives 1.97:1. */
     --brand-on: var(--night);
 
-    /* ---- Alerte ---- */
+    /* ---- Danger ---- */
     --danger: #dc2626;
     --danger-on: #ffffff;
     /* Error text on a panel: `--danger` is a background, too dark to read there. */
     --danger-fg: #fca5a5;
 
-    /* ---- Formulaires ---- */
+    /* ---- Forms ---- */
     --field: #374151;
     --field-line: #94a3b8;
     --field-content: #ffffff;
@@ -88,7 +88,7 @@
     --neutral-strong: #374151;
     --neutral-on: #ffffff;
 
-    /* ---- Messages flash ---- */
+    /* ---- Flash messages ---- */
     --notice: #312e81;
     --notice-raised: #3730a3;
     --notice-accent: #4f46e5;
@@ -192,7 +192,7 @@
 }
 
 /* Only these names are exposed to the utilities: `bg-surface-raised`,
-   `text-accent-fg`, `border-line-control`… Tailwind's standard palette is no
+   `text-brand-fg`, `border-line-control`… Tailwind's standard palette is no
    longer overridden — a kit component referencing `amber-500` gets Tailwind's
    amber, not the site's, and has to go through the tokens like everything
    else. */
@@ -284,6 +284,21 @@
     ::backdrop,
     ::file-selector-button {
         border-color: var(--color-border);
+    }
+
+    /* Near-zero rather than `none`: dialog_controller.js waits for `transitionend`. */
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        ::after,
+        ::before,
+        ::backdrop {
+            scroll-behavior: auto !important;
+            transition-delay: 0s !important;
+            transition-duration: 0.01ms !important;
+            animation-delay: 0s !important;
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+        }
     }
 }
 
