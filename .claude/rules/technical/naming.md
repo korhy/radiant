@@ -65,18 +65,11 @@ Labels, buttons, headings, validation messages and emails are **French**, author
 Twig templates. `translations/` holds **no catalogue** today, even though `default_locale` is `en`.
 Introducing i18n is a decision of its own — don't start it as a side effect of another change.
 
-## Migrating existing names
+## Renaming
 
-The codebase mixes casing on entity properties: `App::$techStack` (camelCase) against
-`Experience::$start_date`, `PersonalProject::$file_name` and `$updated_at` (snake_case). The
-standard is **`camelCase`**. When you touch such code:
-
-- **Rename toward the convention** if the rename is safely scoped — update every usage, and add a
-  Doctrine migration if a **column** name moves (not just the property).
-- If a rename is too wide to do safely in the current change, leave a `// TODO(naming):` note and
-  raise it — don't propagate the old style into new code.
-- New code follows this rule from the start; consistency within a file wins for tiny local edits,
-  the convention wins for anything new.
+Entity properties are **`camelCase`**. Renaming one is safe only with every usage updated, and with a
+Doctrine migration when the **column** moves too. A rename too wide for the current change is raised
+with the user, not started halfway.
 
 ## See also
 - Backend conventions: [backend-php.md](backend-php.md)

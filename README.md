@@ -124,7 +124,7 @@ load recipes.
 > `package-lock.json`'s `name` field to the container workdir and produces a bogus lockfile diff.
 
 > **The container has its own `vendor/`.** `compose.yaml` mounts an anonymous volume over
-> `/var/www/html/vendor` for performance, so a `composer require` run inside the container does not
+> `/app/vendor` for performance, so a `composer require` run inside the container does not
 > reach the host — while `composer.json` and `config/bundles.php` are shared. Running the app with
 > `symfony serve` after that fails on a missing class. Run `composer install` on the host to
 > reconcile the two.
@@ -149,21 +149,23 @@ make db-migrate          # apply pending migrations
 make psql                # psql shell on the dev database
 make lint                # php-cs-fixer + twig-cs-fixer + PHPStan
 make phpunit             # the PHPUnit suite (TEST=path for a subset)
-make ci                  # exactly what .github/workflows/ci.yml runs
+make ci                  # the CI job `ci`: linters + PHPUnit
 ```
 
 ## Quality gate
 
-`make ci` runs the same four checks as CI, in the same order:
+`make ci` runs the four checks of the CI job `ci`, in the same order:
 
 | Check | Scope |
 |---|---|
 | PHP-CS-Fixer | `@Symfony` ruleset over the PHP sources |
 | twig-cs-fixer | the standard ruleset over `templates/` |
 | PHPStan | level 5 over `bin/ config/ public/ src/ tests/` |
-| PHPUnit | 37 tests — Motus, the Cookbook client, public routes, accessibility |
+| PHPUnit | services, the Cookbook client, public routes, accessibility invariants |
 
-**JS and CSS have no automated gate yet**: review them by hand and load the page.
+A second CI job runs `make e2e`: Playwright + axe over the public pages, in both themes.
+
+**JS and CSS have no style gate yet**: review them by hand and load the page.
 
 > CI runs **PHP 8.2** while the Docker image ships 8.3. Write 8.2-compatible code.
 > Tests run on **SQLite** while production runs **PostgreSQL** — a test leaning on dialect-specific
@@ -193,7 +195,7 @@ patch, `type!:` the major. Commit subjects are load-bearing; write them delibera
 ├── docs/audit/                 # code audits and their remediation plans
 ├── migrations/                 # Doctrine migrations
 ├── public/build/               # compiled assets (git-ignored, shipped by CI)
-├── specs/                      # spec-kit artifacts, one directory per feature
+├── specs/                      # feature specs and plans, one directory per feature
 ├── src/
 │   ├── Controller/             # thin controllers; Admin/ holds the EasyAdmin ones
 │   ├── DTO/                    # data transfer objects (ContactDTO)

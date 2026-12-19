@@ -19,17 +19,15 @@ paths:
 Two best practices are **intentionally overridden** — do **not** "fix" the code toward the Symfony
 default here:
 
-- **Web assets → Webpack Encore, not AssetMapper.** Symfony now recommends AssetMapper, mais le
-  build est **Webpack Encore** (`webpack.config.js`, `encore_entry_*_tags` dans `base.html.twig`).
-  Le paquet `symfony/asset-mapper` et ses reliquats (`importmap.php`, `assets/vendor/`) ont été
-  supprimés le 2026-08-19. Ne pas migrer vers AssetMapper ni le proposer comme nettoyage.
+- **Web assets → Webpack Encore, not AssetMapper.** Symfony recommends AssetMapper; the build here
+  is **Webpack Encore** (`webpack.config.js`, `encore_entry_*_tags` in `base.html.twig`). Don't
+  migrate to AssetMapper or propose it as a cleanup.
 - **No internationalization layer.** Symfony recommends XLIFF catalogues and translation keys. This
   project writes **French directly in the templates**; `translations/` is empty. Don't introduce
   `trans` filters or catalogues as a side effect of another change — see
   [../business/radiant.md](../business/radiant.md).
 
-Interactivity uses **Stimulus only** — Turbo a été retiré le 2026-08-19. **Live Components are not
-installed** — see [ux-stimulus-turbo.md](ux-stimulus-turbo.md).
+Interactivity uses **Stimulus only**: neither Turbo nor Live Components is installed — see [ux-stimulus-turbo.md](ux-stimulus-turbo.md).
 
 ## Creating the project
 - **Default directory structure.** Keep the flat, standard layout (`src/`, `config/`, `templates/`,
@@ -94,10 +92,8 @@ installed** — see [ux-stimulus-turbo.md](ux-stimulus-turbo.md).
   logic gets complex, write a Voter instead of inlining checks. See [security.md](security.md).
 
 ## Tests
-- **Smoke-test your URLs.** C'est fait depuis le 2026-08-19 :
-  `tests/Smoke/PublicRoutesTest.php` couvre `/`, `/app/taquin`, `/app/motus`, `/app/cookbook`,
-  `/contact`, `/mentions-legales` et `/login` via un data provider. Étendre ce fichier plutôt que
-  d'en créer un autre.
+- **Smoke-test your URLs.** Add every new public route to `tests/Smoke/PublicRoutesTest.php` rather
+  than creating another file.
 - **Hard-code URLs in functional tests** (the literal path, not `generateUrl()`), so renaming a route
   makes the test fail and forces you to add a redirect. See [testing.md](testing.md).
 

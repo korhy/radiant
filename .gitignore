@@ -108,4 +108,5 @@ phpstan.neon
 /.claude/settings.local.json
 /.claude/scheduled_tasks.lock
 /.claude/skills/playwright-skill/node_modules/
+/.claude/skills/playwright-skill/.temp-execution-*.js
 ###< claude code ###

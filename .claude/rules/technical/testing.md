@@ -1,5 +1,5 @@
 ---
-description: Testing strategy — PHPUnit for the code, Playwright + axe for accessibility. Critical paths only, no coverage target. Assert HTTP status, never dialect-specific SQL: CI runs SQLite, production runs PostgreSQL.
+description: Testing strategy — PHPUnit for the code, Playwright + axe for accessibility. Critical paths only, no coverage target. Never rely on dialect-specific SQL, since CI runs SQLite and production PostgreSQL.
 paths:
   - "**/tests/**"
   - "**/*Test.php"
@@ -13,20 +13,17 @@ paths:
 
 ## Current state
 
-**52 tests PHPUnit et 16 cas Playwright au 2026-08-21** (37 le 2026-08-19) — auparavant `tests/` ne contenait que `bootstrap.php` et la CI
-passait à vide. Ce qui existe :
+- `tests/Service/**` — unit tests of the services: Motus rules, Cookbook client (401 retry, no
+  credential or JWT in the logs), highlight parser.
+- `tests/Controller/**` — what a controller renders: recipe card, contact form, About, CV link.
+- `tests/Smoke/PublicRoutesTest.php` — public routes, the `_icon_<slug>` contract, JSON endpoints.
+- `tests/Smoke/AccessibilityTest.php` — accessibility invariants of the public pages.
+- `tests/e2e/` — Playwright + axe.
 
-- `tests/Service/Motus/MotusServiceTest.php` — `checkGuess()`, lettres doublées comprises ;
-- `tests/Service/Cookbook/CookbookApiServiceTest.php` — retry 401 via `MockHttpClient`, et un
-  garde-fou vérifiant qu'aucun identifiant ni JWT n'atterrit dans les logs ;
-- `tests/Smoke/PublicRoutesTest.php` — routes publiques, contrat `_icon_<slug>`, endpoints JSON ;
-- `tests/Smoke/AccessibilityTest.php` — invariants d'accessibilité (clavier, `alt`, labels, erreurs
-  de formulaire).
+`.env.test` sets `DATABASE_URL` (SQLite) and `MAILER_DSN`: **`.env.local` is not loaded in the `test`
+environment**, which is what keeps the tests off the dev database and the real mailer.
 
-`.env.test` fixe `DATABASE_URL` (SQLite) et `MAILER_DSN` : **`.env.local` n'est pas chargé en env
-`test`**, sans quoi les tests viseraient la base de dev et le vrai mailer.
-
-What *is* in place:
+Tooling:
 - **PHPUnit 9.5** (`phpunit.xml.dist` uses the legacy PHPUnit 9 schema — `<listeners>`,
   `processUncoveredFiles`; don't copy PHPUnit 10/11 syntax into it).
 - `symfony/browser-kit` + `symfony/css-selector` are installed, so **`WebTestCase` works today** —
@@ -79,7 +76,8 @@ make e2e        # Playwright + axe, starts its own servers
 ## Browser checks — Playwright + axe
 
 The **accessibility pass is automated and gated in CI**: `tests/e2e/accessibility.spec.js` audits the
-seven public pages with axe-core, in both themes, plus the recipe list after an infinite-scroll load.
+pages listed in `PAGES` with axe-core, in both themes, plus the recipe list after an infinite-scroll
+load. What it does not see is listed in [accessibility.md](accessibility.md).
 
 ```bash
 make e2e                       # or: npx playwright test
@@ -91,12 +89,11 @@ BASE_URL=http://localhost:8080 npx playwright test   # audit an already-running 
   left out on purpose: it reports structural advice ("the page should have an `h1`") that is worth
   acting on but is not a conformance failure.
 - **The suite starts its own servers**: the site through `symfony server:start`, and a stub Cookbook
-  API (`tests/e2e/cookbook-api-stub.php`). Without the stub the recipe page renders its degraded
-  state and no card is ever audited — the obstacle that kept `/app/cookbook` out of the Étape 5 pass.
+  API (`tests/e2e/cookbook-api-stub.php`). Without the stub the recipe list renders its degraded
+  state and no card is ever audited.
 - **Its database is its own** (`var/e2e.db`), built and seeded by `tests/e2e/global-setup.js`. One
   Stream Deck tile is inserted so the homepage exercises the dynamic `_icon_<slug>` include.
-- **Add a page to `PAGES`** when a route becomes public. A screen that is not covered here has not
-  had its automated pass.
+- **Add a page to `PAGES`** when a route becomes public.
 
 For anything else — exploratory UI verification, a one-off screenshot, reproducing a JS bug — use
 the `playwright-skill`, which writes throwaway scripts outside the repo. Those are checks, not

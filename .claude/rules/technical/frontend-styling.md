@@ -96,5 +96,6 @@ thèmes — pas seulement celui du système. Voir [linting.md](linting.md).
 
 ## Voir aussi
 - Composants et kit : [components-shadcn.md](components-shadcn.md)
-- Gabarits et accessibilité : [frontend-twig.md](frontend-twig.md)
+- Gabarits : [frontend-twig.md](frontend-twig.md)
+- Accessibilité : [accessibility.md](accessibility.md)
 - Interactivité : [ux-stimulus-turbo.md](ux-stimulus-turbo.md)

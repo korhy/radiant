@@ -15,8 +15,7 @@ paths:
   CVE-2026-109618 / CVE-2026-109619) and **CI runs 8.2**, while the Docker image ships 8.3.36.
   Anything newer than 8.2 syntax breaks the build — no `#[\Override]`, no typed class constants, no
   `json_validate()`.
-- `declare(strict_types=1)` at the top of **every** PHP file. Most of the existing `src/` predates
-  this rule: add it to any file you touch.
+- `declare(strict_types=1)` at the top of **every** PHP file; php-cs-fixer enforces it.
 - Strict typing on params and returns; typed properties.
 - `final` classes by default; open only when a class is genuinely meant to be extended. Doctrine
   entities are **not** `final` (proxies) — follow the existing `App\Entity\*`.

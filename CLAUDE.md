@@ -47,53 +47,46 @@ only when relevant.
     ├── linting.md                 # Pre-CI gate: php-cs-fixer + twig-cs-fixer + PHPStan
     ├── testing.md                 # PHPUnit, opt-in critical-only, the SQLite-vs-Postgres caveat
     ├── easyadmin.md               # EasyAdmin 4 CRUD, dashboard menu, JSON-column textarea pattern
-    ├── frontend-twig.md           # Twig partials, Webpack Encore, accessibility (RGAA/EAA)
+    ├── accessibility.md           # WCAG 2.1 AA: building, checking, definition of done
+    ├── frontend-twig.md           # Twig, kit components, partials, Webpack Encore
     ├── frontend-styling.md        # Tailwind 4, two-level tokens, AA in both themes
     ├── components-shadcn.md       # shadcn kit standard, Dialog for modals, the Legacy move
-    ├── ux-stimulus-turbo.md       # Stimulus vs Turbo, MANUAL controller registration
+    ├── ux-stimulus-turbo.md       # Stimulus only, MANUAL controller registration
     └── deployment.md              # Auto-running migrations, CI-built assets, commit-driven releases
 ```
 
 ---
 
-## 🤖 Skills
+## 🤖 Skills and agents
 
 ```
 .claude/skills/
-├── new-app/SKILL.md          # /new-app — scaffold a Stream Deck mini-app end to end
-├── audit-existing/SKILL.md   # /audit-existing — audit the code vs the standards, report what to redo
-└── playwright-skill/SKILL.md # browser-automation helper (exploratory checks, outside the repo)
+├── feature/SKILL.md          # /feature — spec → plan → tests → code → review → PR
+├── new-app/SKILL.md          # /new-app — recipe for a Stream Deck mini-app
+├── audit-existing/SKILL.md   # /audit-existing — code vs rules, both ways; report in docs/audit/
+└── playwright-skill/SKILL.md # browser automation for throwaway checks
+
+.claude/agents/
+├── test-planner.md           # spec + plan → test-plan.md
+├── test-writer.md            # test plan → failing tests
+├── coder.md                  # code until green; a hook keeps it out of tests/ and specs/
+├── reviewer.md               # read-only review, APPROVED / CHANGES_REQUESTED
+├── a11y-auditor.md           # read-only browser audit: keyboard, focus, states, motion, reflow
+├── pr-opener.md              # commit, push, PR — never merges
+└── dependency-updater.md     # versions and vulnerabilities: check by default, then one approved batch
 ```
 
-- **`/new-app`** — the project's real repeated pattern: the `App` row, the route + controller action,
-  the template, the Stimulus controller **and its registration**, the mandatory
-  `_icon_<slug>.html.twig` partial, and the drawer wiring.
-- **`/audit-existing`** — read-only audit against the standards (typing, naming drift, dead code,
-  security, accessibility, test coverage); emits a prioritized report under `docs/audit/`.
-
-### Spec-driven work — spec-kit
-
-Non-trivial features go through **[spec-kit](https://github.com/github/spec-kit)**, installed as
-`speckit-*` skills alongside the ones above. Artifacts land in `specs/NNN-slug/`.
-
-```
-/speckit-constitution → /speckit-specify → /speckit-clarify → /speckit-plan
-     → /speckit-checklist → /speckit-tasks → /speckit-analyze → /speckit-implement
-```
-
-The **constitution is not recreated**: `.specify/memory/constitution.md` is a thin pointer — this
-file plus `.claude/rules/**` are the real governing rules.
-
-Étape 5 (Tailwind 4 + the shadcn kit) shipped through this workflow; its artifacts live in
-`specs/001-tailwind4-shadcn/`, including the measured contrast record in `light-theme.md`.
+- **`/feature`** is the entry point for non-trivial work; it calls the first six agents. Artifacts
+  land in `specs/NNN-slug/`. A typo or a one-file fix skips it.
+- **`reviewer`**, **`a11y-auditor`** and **`dependency-updater`** are also useful on their own.
+- `dependency-updater` changes nothing until the user has approved a named batch.
 
 ---
 
 ## 🔧 Tech stack
 
 - **PHP** — `>=8.2`. **CI runs 8.2**, the Docker image ships 8.3. Write 8.2-compatible code.
-- **Symfony** 7.4 (pinned via Flex `extra.symfony.require`) — monté depuis 7.3 le 2026-08-19, la
-  branche 7.3 n'ayant aucun correctif pour quatre CVE (constat **S9** de l'audit)
+- **Symfony** 7.4 LTS (pinned via Flex `extra.symfony.require`)
 - **Doctrine** ORM 3 / DBAL 3 + migrations, on **PostgreSQL 16**
 - **EasyAdmin 4** for the back-office · **VichUploader** for file uploads
 - **Twig** 3 + **Symfony UX**: **Stimulus** and **Twig Components**. No Turbo, no Live Components —
@@ -105,20 +98,19 @@ file plus `.claude/rules/**` are the real governing rules.
   with `ux:install <recipe> --kit=shadcn` and become project code. **3.x requires PHP >= 8.4** and CI
   compiles 8.2 — moving up is a PHP upgrade, not a front-end one. Re-check before assuming the
   ceiling still holds
-- **Webpack Encore** for assets — the dormant AssetMapper setup was removed on 2026-08-19
+- **Webpack Encore** for assets, not AssetMapper
 - **Mailjet** mailer for the contact form
-- **Tests**: PHPUnit — 109 tests (Motus, client Cookbook, routes publiques, accessibilité, grammaire
-  de mise en valeur et rendu du contenu éditable) **et
-  Playwright + axe-core** — 16 cas auditant les sept pages publiques dans les deux thèmes, gate CI
-  depuis le 2026-08-21. Voir [testing.md](.claude/rules/technical/testing.md)
+- **Tests**: PHPUnit (services, Cookbook client, public routes, accessibility invariants) and
+  **Playwright + axe-core** over the public pages in both themes — both gated in CI. See
+  [testing.md](.claude/rules/technical/testing.md)
 - **Linters**: php-cs-fixer (`@Symfony`), **twig-cs-fixer** and PHPStan level 5 — all three gated in
   CI. JS/CSS have no style linter ; leur filet, c'est la passe axe du job `e2e`
 
 Two operational traps worth knowing before you change anything:
 
 1. **Migrations run themselves in production.** Every green CI run on `main` triggers a deploy that
-   executes `doctrine:migrations:migrate --no-interaction` over SSH. Migrations must be
-   **backward-safe** and non-interactive.
+   executes `doctrine:migrations:migrate --no-interaction` when the container starts. Migrations must
+   be **backward-safe** and non-interactive.
 2. **CI tests on SQLite, production runs PostgreSQL.** Any test leaning on dialect-specific SQL is
    misleading.
 
@@ -136,7 +128,7 @@ Two operational traps worth knowing before you change anything:
    `src/Service/<Domain>/`.
 4. **No Doctrine queries in templates or controllers**: always go through repositories.
 5. **Strict typing everywhere**: `declare(strict_types=1)` at the top of every PHP file, typed params
-   and returns. Most of the existing `src/` predates this — add it to every file you touch.
+   and returns. php-cs-fixer enforces the declaration.
 6. **No secrets in code**: environment variables via `symfony/dotenv`; real values in `.env.local`,
    never `.env`. Never log the Cookbook API credentials or its cached JWT.
 7. **English identifiers everywhere** (classes, methods, variables, routes, admin menu labels);
@@ -153,7 +145,7 @@ Two operational traps worth knowing before you change anything:
     but accessibility *is* gated: `make e2e` runs axe over the public pages in both themes. See
     [linting.md](.claude/rules/technical/linting.md).
 12. **Accessibility is an acceptance criterion**, not polish (RGAA/EAA → WCAG 2.1 AA) — see
-    [frontend-twig.md](.claude/rules/technical/frontend-twig.md).
+    [accessibility.md](.claude/rules/technical/accessibility.md).
 
 ---
 
@@ -172,7 +164,9 @@ make phpstan         # static analysis (level 5)
 make lint            # all three linters
 make phpunit         # run the PHPUnit suite (TEST=path for a subset)
 make e2e             # Playwright + axe: accessibility of the public pages, both themes
-make ci              # exactly what .github/workflows/ci.yml runs
+make ci              # the CI job `ci`: linters + PHPUnit (the job `e2e` is `make e2e`)
+make outdated        # available Composer and npm updates
+make audit           # known vulnerabilities, Composer and npm
 make db-migration    # generate a migration (review the SQL!)
 make db-migrate      # apply pending migrations
 make psql            # psql shell on the dev database
@@ -188,7 +182,7 @@ resolves to this container. Start the other stack with `make up` in the cookbook
 `package-lock.json`'s `name` field to the container workdir and produces a bogus lockfile diff.
 
 **Composer reaches only one `vendor/` at a time.** `compose.yaml` mounts an anonymous volume over
-`/var/www/html/vendor`, so the container keeps its own copy while `composer.json`, `composer.lock`
+`/app/vendor`, so the container keeps its own copy while `composer.json`, `composer.lock`
 and `config/bundles.php` are shared. A `composer require` run in the container therefore installs
 the package **and** declares the bundle, but the host gets only the declaration — `symfony serve`
 then dies on a missing class. Run `composer install` on the host afterwards (or the reverse), and
