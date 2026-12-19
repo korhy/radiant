@@ -41,6 +41,8 @@ paths:
   upstream API call or a query without validating it.
 - Any HTML / rich text that will be rendered must be sanitized with `symfony/html-sanitizer` before
   persisting or rendering with `|raw`. See https://symfony.com/doc/current/html_sanitizer.html
+  Descriptions go through `components/_description.html.twig`, which applies the `app.description`
+  sanitizer: allow an element there, never with `|raw`.
 - Doctrine: always use parameter binding (`setParameter`), never string-concatenate user input into
   DQL/SQL.
 - CSRF protection stays enabled on all state-changing forms (default). Do not disable it for

@@ -15,9 +15,7 @@
                         <h3 class="font-medium leading-snug text-content-high">{{ experience.position }}
                             -
                             {{ experience.company }}</h3>
-                        <p class="mt-2 text-sm leading-normal">
-                            {{ experience.description|raw }}
-                        </p>
+                        {{ include('components/_description.html.twig', {description: experience.description}, with_context: false) }}
                         {% if experience.tags.tags is defined and experience.tags.tags is not empty %}
                             <ul class="mt-2 flex flex-wrap">
                                 {% for tag in experience.tags.tags %}

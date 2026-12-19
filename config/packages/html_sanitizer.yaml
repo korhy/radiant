@@ -1,0 +1,17 @@
+framework:
+    html_sanitizer:
+        sanitizers:
+            # Descriptions of experiences and projects. `class` is dropped on purpose: their styles
+            # live in components/_description.html.twig.
+            app.description:
+                allow_elements:
+                    p: []
+                    br: []
+                    ul: []
+                    ol: []
+                    li: []
+                    strong: []
+                    em: []
+                    a: ['href']
+                block_elements: ['div', 'span']
+                allowed_link_schemes: ['https', 'http', 'mailto']

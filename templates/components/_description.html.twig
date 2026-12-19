@@ -1,0 +1,6 @@
+{# HTML description typed in the admin. Expects `description`. #}
+{% if description %}
+    <div class="mt-2 text-sm leading-normal [&_a]:underline [&_li]:ml-5 [&_ol]:list-decimal [&_ul]:list-disc [&>*]:mt-2">
+        {{ description|sanitize_html('app.description') }}
+    </div>
+{% endif %}
