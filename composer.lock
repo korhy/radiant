@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c09646e857ea55add342ed7eebd67325",
+    "content-hash": "ad5d9b2daa7e9320e70a1cee1b3c71cc",
     "packages": [
         {
             "name": "blackfire/php-sdk",
@@ -12889,5 +12889,8 @@
         "ext-iconv": "*"
     },
     "platform-dev": {},
+    "platform-overrides": {
+        "php": "8.2.35"
+    },
     "plugin-api-version": "2.9.0"
 }
