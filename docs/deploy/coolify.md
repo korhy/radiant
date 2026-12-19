@@ -90,7 +90,7 @@ dépôt) :
 | `APP_ENV` | `prod` |
 | `APP_SECRET` | secret applicatif Symfony (`openssl rand -hex 16`) |
 | `DATABASE_URL` | URL interne Postgres + `?serverVersion=16&charset=utf8`, **sur une seule ligne** |
-| `MAILER_DSN` | Mailjet (SMTP) |
+| `MAILER_DSN` | Mailjet (SMTP). **Obligatoire** : sans elle, `/contact` répond 500 |
 | `COOKBOOK_API_URL` | URL **publique** de Cookbook (pas un nom de conteneur interne) |
 | `COOKBOOK_API_USERNAME` / `COOKBOOK_API_PASSWORD` / `COOKBOOK_API_VERSION` | identifiants Cookbook |
 | `MESSENGER_TRANSPORT_DSN` | `doctrine://default?auto_setup=0` |

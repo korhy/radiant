@@ -52,8 +52,8 @@ Keep a comment only when it carries what the surrounding code cannot show:
 - an external constraint — `SPF and DKIM can only sign our own domain`;
 - a decision and the option it rejects — `503 rather than an empty payload, so the client can tell
   an outage from "no result"`;
-- a trap that costs a debugging session — `Messenger routes mails to an async transport: the
-  message is queued, so assertEmailCount sees nothing`.
+- a trap that costs a debugging session — `The counters live in a file cache that outlives
+  the test run`.
 
 Delete the rest. A comment that paraphrases the next line, restates the name of the test it sits on,
 or narrates history (`this used to be…`) is noise to maintain. Before committing, re-read each
