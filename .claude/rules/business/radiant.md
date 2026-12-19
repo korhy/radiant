@@ -34,7 +34,7 @@ quality on display matters as much as the feature itself.
   `#[Vich\Uploadable]`, mapping `personal_projects`; the binary lives on the server filesystem
   under `public/images/personal_projects/`.
 
-> **JSON-column accessors are deliberate.** `App` and `Experience` expose `getJsonX()`/`setJsonX()`
+> **JSON-column accessors are deliberate.** `App`, `Experience` and `PersonalProject` expose `getJsonX()`/`setJsonX()`
 > string accessors purely so EasyAdmin can edit the raw JSON in a textarea. Don't "clean them up" —
 > see [easyadmin.md](../technical/easyadmin.md).
 
