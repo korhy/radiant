@@ -9,6 +9,11 @@ framework:
         cookie_secure: auto
         cookie_samesite: lax
 
+    # The reverse proxy reaches the app over the private Docker network. Only the visitor address is
+    # read from it, not the scheme or host.
+    trusted_proxies: 'private_ranges'
+    trusted_headers: ['x-forwarded-for']
+
     #esi: true
     #fragments: true
 

@@ -18,6 +18,10 @@ l'image.
   SSL/TLS Cloudflare : **Full** (pas *Flexible* — boucle de redirection avec Coolify ; pas
   *Full strict* — exigerait un certificat déjà valide à l'origine avant même que Let's Encrypt ait
   tourné).
+- **Adresse des visiteurs** : la limite du formulaire de contact lit `X-Forwarded-For`, posé par le
+  proxy de Coolify, puis `CF-Connecting-IP` si la connexion vient de Cloudflare. Tenir à jour les
+  plages de `ContactRateLimiter` (<https://www.cloudflare.com/ips/>), et revoir ce service si un
+  proxy est ajouté ou retiré.
 - **Cookbook** n'est pas déployé sur ce VPS : `COOKBOOK_API_URL` pointe vers son URL publique, pas
   vers un nom de conteneur interne.
 
@@ -86,7 +90,7 @@ dépôt) :
 | `APP_ENV` | `prod` |
 | `APP_SECRET` | secret applicatif Symfony (`openssl rand -hex 16`) |
 | `DATABASE_URL` | URL interne Postgres + `?serverVersion=16&charset=utf8`, **sur une seule ligne** |
-| `MAILER_DSN` | Mailjet (SMTP) |
+| `MAILER_DSN` | Mailjet (SMTP). **Obligatoire** : sans elle, `/contact` répond 500 |
 | `COOKBOOK_API_URL` | URL **publique** de Cookbook (pas un nom de conteneur interne) |
 | `COOKBOOK_API_USERNAME` / `COOKBOOK_API_PASSWORD` / `COOKBOOK_API_VERSION` | identifiants Cookbook |
 | `MESSENGER_TRANSPORT_DSN` | `doctrine://default?auto_setup=0` |

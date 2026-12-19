@@ -33,6 +33,13 @@ final class ContactType extends AbstractType
                 'label' => 'Message',
                 'empty_data' => '',
             ])
+            // Honeypot: invisible to visitors, filled in by the bots that complete every field.
+            ->add('website', TextType::class, [
+                'label' => 'Laissez ce champ vide',
+                'mapped' => false,
+                'required' => false,
+                'attr' => ['tabindex' => '-1', 'autocomplete' => 'off'],
+            ])
             ->add('submit', SubmitType::class, [
                 'label' => 'Envoyer',
             ])

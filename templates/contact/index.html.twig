@@ -11,6 +11,8 @@
                         Me contacter !
                     </h1>
                     {{ form_start(form) }}
+                    {% set error_class = 'text-sm text-danger-fg' %}
+                    <div role="alert">{{ form_errors(form, {error_item_class: error_class ~ ' mb-4'}) }}</div>
                     {# form_row applies the configured tailwind_2_layout theme and renders
                        form_errors: wiring the fields by hand bypassed both, and a rejected
                        message vanished without showing anything. #}
@@ -22,10 +24,11 @@
                     {% set input_class = 'bg-field border border-field-line text-field-content placeholder-field-hint sm:text-sm rounded-lg focus:ring-brand-fg focus:border-brand-fg block w-full p-2.5' %}
 
                     <div id="contact" class="flex flex-col gap-6">
-                        {{ form_row(form.name, {label_attr: {class: label_class}, attr: {class: input_class, spellcheck: 'false'}}) }}
-                        {{ form_row(form.email, {label_attr: {class: label_class}, attr: {class: input_class}}) }}
-                        {{ form_row(form.message, {label_attr: {class: label_class}, attr: {class: input_class, rows: 5}}) }}
+                        {{ form_row(form.name, {error_item_class: error_class, label_attr: {class: label_class}, attr: {class: input_class, spellcheck: 'false'}}) }}
+                        {{ form_row(form.email, {error_item_class: error_class, label_attr: {class: label_class}, attr: {class: input_class}}) }}
+                        {{ form_row(form.message, {error_item_class: error_class, label_attr: {class: label_class}, attr: {class: input_class, rows: 5}}) }}
                     </div>
+                    <div class="sr-only" aria-hidden="true">{{ form_row(form.website) }}</div>
                     <div class="flex items-center justify-between gap-4">
                         <a class="w-1/5 text-neutral-on bg-neutral hover:bg-neutral-strong focus:ring-4 focus:outline-hidden focus:ring-brand-fg focus:ring-offset-2 focus:ring-offset-panel font-medium rounded-lg text-sm px-5 py-2.5 text-center"
                             href="{{ path('homepage') }}"

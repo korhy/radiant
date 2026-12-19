@@ -105,7 +105,6 @@ network. Cookbook does not have to be running — when it is down the client rai
 - **`|raw` sans assainissement** sur la description des projets et des expériences
   (`templates/portfolio/section/`). Le contenu vient de l'administration, mais la règle de
   [security.md](../technical/security.md) demande `symfony/html-sanitizer`.
-- **Le formulaire de contact** n'a ni rate limiting ni anti-spam.
 - **Les messages de validation s'affichent en anglais** (`default_locale: en`) sur un site français.
 - **Les colonnes JSON `tags`** emballent le tableau dans une clé `tags` redondante.
 - **Accessibilité** : repli `prefers-reduced-motion` posé sur la navigation seulement (manquent le
