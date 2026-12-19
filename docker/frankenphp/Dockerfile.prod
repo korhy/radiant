@@ -13,11 +13,11 @@ COPY composer.json composer.lock symfony.lock ./
 RUN composer install --no-dev --no-scripts --prefer-dist --no-interaction --ignore-platform-reqs
 
 # ── Stage 2: Front-end assets (Webpack Encore, production) ────────────────────
-FROM node:20-bookworm-slim AS assets
+FROM node:24-bookworm-slim AS assets
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
-COPY webpack.config.js postcss.config.js ./
+COPY webpack.config.mjs postcss.config.js ./
 COPY assets ./assets
 # Tailwind 4 scans the project for the utility classes actually used and purges
 # the rest. Those classes live only in the Twig templates for this project — see

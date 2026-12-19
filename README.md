@@ -214,7 +214,7 @@ patch, `type!:` the major. Commit subjects are load-bearing; write them delibera
 │   ├── Service/                # unit tests
 │   └── Smoke/                  # public routes and accessibility
 ├── compose.yaml                # Docker services
-└── webpack.config.js           # Webpack Encore config
+└── webpack.config.mjs          # Webpack Encore config
 ```
 
 ## Conventions
