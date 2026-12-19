@@ -55,6 +55,8 @@ final class ContactControllerTest extends WebTestCase
         // 422: the form is re-rendered with its errors, nothing is sent.
         self::assertResponseStatusCodeSame(Response::HTTP_UNPROCESSABLE_ENTITY);
         self::assertEmailCount(0);
+        self::assertSelectorTextContains('#contact_name_error1', 'Cette chaîne est trop courte');
+        self::assertSelectorTextContains('#contact_email_error1', "Cette valeur n'est pas une adresse e-mail valide");
     }
 
     public function testAFilledHoneypotSendsNothingButLooksLikeASuccess(): void

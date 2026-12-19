@@ -100,6 +100,18 @@ for (const colorScheme of ['light', 'dark']) {
             expect(await violationsOf(page)).toEqual([]);
         });
 
+        test('the contact form buttons stay readable at 320 px', async ({ page }) => {
+            await page.setViewportSize({ width: 320, height: 800 });
+            await open(page, '/contact');
+
+            const cancel = page.getByRole('link', { name: 'Annuler' });
+            expect(await cancel.evaluate((link) => link.scrollWidth <= link.clientWidth)).toBe(true);
+
+            const message = await page.locator('#contact_message').boundingBox();
+            const submit = await page.locator('#contact_submit').boundingBox();
+            expect(submit.y - (message.y + message.height)).toBeGreaterThanOrEqual(16);
+        });
+
         /**
          * The cards appended by the infinite scroll are the same markup as the first screen
          * (see specs/005-cookbook-card-component), but only an audit run after loading proves
