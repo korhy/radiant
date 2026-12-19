@@ -46,6 +46,11 @@ paths:
 - CSRF protection stays enabled on all state-changing forms (default). Do not disable it for
   convenience.
 
+## Security headers
+- `docker/frankenphp/Caddyfile.prod` sets them for the whole site, admin included. The development
+  Caddyfile does not: **an inline `<script>` or a resource from another host works locally and is
+  blocked in production.** Serve it from this site, or widen the policy deliberately.
+
 ## Secrets
 - No secrets in code, fixtures, or templates. Use environment variables via `symfony/dotenv`.
 - `.env` holds **non-secret defaults only**. Real values go in `.env.local` (git-ignored) — never
