@@ -108,9 +108,6 @@ prepends its own rules for AI crawlers to `robots.txt`: change those in Cloudfla
 
 ## Known rough edges (improve, don't propagate)
 
-- **`|raw` sans assainissement** sur la description des projets et des expériences
-  (`templates/portfolio/section/`). Le contenu vient de l'administration, mais la règle de
-  [security.md](../technical/security.md) demande `symfony/html-sanitizer`.
 - **Les colonnes JSON `tags`** emballent le tableau dans une clé `tags` redondante.
 - **Accessibilité** : pas de lien d'évitement, et la fiche recette (`/app/cookbook/recipe/{id}`)
   manque à la passe axe.

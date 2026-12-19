@@ -22,9 +22,7 @@
                                 {{ project.name }}
                             {% endif %}
                         </h3>
-                        <p class="mt-2 text-sm leading-normal">
-                            {{ project.description|raw }}
-                        </p>
+                        {{ include('components/_description.html.twig', {description: project.description}, with_context: false) }}
                         {% if project.tags.tags is defined and project.tags.tags is not empty %}
                             <ul class="mt-2 flex flex-wrap">
                                 {% for tag in project.tags.tags %}
