@@ -12,6 +12,7 @@ use Symfony\Bridge\Twig\Mime\NotificationEmail;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Form\FormError;
+use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
@@ -29,9 +30,6 @@ final class ContactController extends AbstractController
     ) {
     }
 
-    /**
-     * @throws TransportExceptionInterface
-     */
     #[Route('/contact', name: 'contact')]
     public function contact(Request $request): Response
     {
@@ -49,22 +47,26 @@ final class ContactController extends AbstractController
             }
 
             if (!$this->rateLimiter->accept($request)) {
-                $form->addError(new FormError('Vous avez déjà envoyé plusieurs messages. Réessayez dans une heure.'));
-
-                return $this->render('contact/index.html.twig', [
-                    'form' => $form,
-                ], new Response(status: Response::HTTP_TOO_MANY_REQUESTS));
+                return $this->refuse($form, 'Vous avez déjà envoyé plusieurs messages. Réessayez dans une heure.', Response::HTTP_TOO_MANY_REQUESTS);
             }
 
             // SPF and DKIM can only sign our own domain: the From header must
             // stay the site address, so the visitor goes to Reply-To instead.
-            $this->mailer->send((new NotificationEmail())
+            $email = (new NotificationEmail())
                 ->subject('Demande de contact')
                 ->htmlTemplate('email/contact.html.twig')
                 ->from(new Address($this->adminEmail, 'Formulaire de contact'))
                 ->replyTo(new Address($data->email, $data->name))
                 ->to($this->adminEmail)
-                ->context(['contact' => $data]));
+                ->context(['contact' => $data]);
+
+            try {
+                $this->mailer->send($email);
+            } catch (TransportExceptionInterface $exception) {
+                $this->logger->error('Contact message could not be sent.', ['exception' => $exception]);
+
+                return $this->refuse($form, "Votre message n'a pas pu être envoyé. Réessayez dans quelques minutes.", Response::HTTP_SERVICE_UNAVAILABLE);
+            }
 
             return $this->confirm();
         }
@@ -72,6 +74,18 @@ final class ContactController extends AbstractController
         return $this->render('contact/index.html.twig', [
             'form' => $form,
         ]);
+    }
+
+    /**
+     * Renders the form again with what the visitor typed.
+     */
+    private function refuse(FormInterface $form, string $message, int $status): Response
+    {
+        $form->addError(new FormError($message));
+
+        return $this->render('contact/index.html.twig', [
+            'form' => $form,
+        ], new Response(status: $status));
     }
 
     private function confirm(): Response

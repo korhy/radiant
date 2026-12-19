@@ -1,5 +1,7 @@
 framework:
     mailer:
         dsn: '%env(MAILER_DSN)%'
+        # Sent during the request: production runs no Messenger worker to empty a queue.
+        message_bus: false
         envelope:
             sender: "%admin_email%"

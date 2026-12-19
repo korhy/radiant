@@ -30,9 +30,7 @@ final class ContactControllerTest extends WebTestCase
         ]));
 
         self::assertResponseRedirects('/contact');
-        // Messenger routes mails to an async transport: the message is queued,
-        // never sent synchronously, so assertEmailCount would see nothing.
-        self::assertQueuedEmailCount(1);
+        self::assertEmailCount(1);
 
         $email = self::getMailerMessage();
         self::assertInstanceOf(Email::class, $email);
@@ -56,7 +54,7 @@ final class ContactControllerTest extends WebTestCase
 
         // 422: the form is re-rendered with its errors, nothing is sent.
         self::assertResponseStatusCodeSame(Response::HTTP_UNPROCESSABLE_ENTITY);
-        self::assertQueuedEmailCount(0);
+        self::assertEmailCount(0);
     }
 
     public function testAFilledHoneypotSendsNothingButLooksLikeASuccess(): void
@@ -66,7 +64,25 @@ final class ContactControllerTest extends WebTestCase
         $this->submitMessage($client, [], 'https://spam.example');
 
         self::assertResponseRedirects('/contact');
-        self::assertQueuedEmailCount(0);
+        self::assertEmailCount(0);
+    }
+
+    public function testAMailOutageIsReportedWithoutLosingTheText(): void
+    {
+        $dsn = $_ENV['MAILER_DSN'];
+        // Nothing listens on this port: the connection is refused at once.
+        $_ENV['MAILER_DSN'] = $_SERVER['MAILER_DSN'] = 'smtp://127.0.0.1:1';
+
+        try {
+            $client = $this->createClientWithFreshLimiter();
+            $this->submitMessage($client);
+        } finally {
+            $_ENV['MAILER_DSN'] = $_SERVER['MAILER_DSN'] = $dsn;
+        }
+
+        self::assertResponseStatusCodeSame(Response::HTTP_SERVICE_UNAVAILABLE);
+        self::assertSelectorTextContains('[role="alert"]', "n'a pas pu être envoyé");
+        self::assertSelectorTextContains('textarea', 'un message assez long');
     }
 
     public function testTheSixthMessageInAnHourIsRefusedWithoutLosingTheText(): void
@@ -77,7 +93,7 @@ final class ContactControllerTest extends WebTestCase
         $this->submitMessage($client, ['HTTP_X_FORWARDED_FOR' => '203.0.113.7']);
 
         self::assertResponseStatusCodeSame(Response::HTTP_TOO_MANY_REQUESTS);
-        self::assertQueuedEmailCount(0);
+        self::assertEmailCount(0);
         self::assertSelectorTextContains('[role="alert"]', 'Réessayez dans une heure');
         self::assertSelectorTextContains('textarea', 'un message assez long');
 
