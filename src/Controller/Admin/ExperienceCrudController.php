@@ -24,7 +24,6 @@ final class ExperienceCrudController extends AbstractCrudController
             TextField::new('company'),
             TextField::new('position'),
             TextareaField::new('description'),
-            TextField::new('url'),
             DateField::new('startDate'),
             DateField::new('endDate'),
             TextareaField::new('jsonTags')
