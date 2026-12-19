@@ -79,6 +79,12 @@ network. Cookbook does not have to be running — when it is down the client rai
 - There are **no voters yet**. The day authorization depends on the object, write a voter rather
   than inlining a check — see [security.md](../technical/security.md).
 
+## Sitemap and robots
+
+`SitemapController` serves `/sitemap.xml` and `/robots.txt` from `app.site_url`. Every `App` row is listed
+on its own; **add any other new public page to `SitemapController::PAGES`**. In production Cloudflare
+prepends its own rules for AI crawlers to `robots.txt`: change those in Cloudflare, not here.
+
 ## Conventions in this repo
 
 - **Route names carry no prefix**: `homepage`, `taquin`, `cookbook`, `cookbook_recipes_json`,
