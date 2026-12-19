@@ -106,9 +106,8 @@ network. Cookbook does not have to be running — when it is down the client rai
   (`templates/portfolio/section/`). Le contenu vient de l'administration, mais la règle de
   [security.md](../technical/security.md) demande `symfony/html-sanitizer`.
 - **Les colonnes JSON `tags`** emballent le tableau dans une clé `tags` redondante.
-- **Accessibilité** : repli `prefers-reduced-motion` posé sur la navigation seulement (manquent le
-  défilement animé de `base.html.twig` et les autres transitions), pas de lien d'évitement, et la fiche recette (`/app/cookbook/recipe/{id}`) manque à
-  la passe axe.
+- **Accessibilité** : pas de lien d'évitement, et la fiche recette (`/app/cookbook/recipe/{id}`)
+  manque à la passe axe.
 - **Le CV hérité est encore versionné** :
   `public/documents/CV/CV_Clement_BOUDINEL_Fullstack_PHP-Symfony.pdf` amorce
   `SiteContent.cvFileName`. Le garder tant qu'aucun CV n'a été déposé depuis l'administration en

@@ -33,8 +33,8 @@ screen that fails it is not done. This file is the single reference — other ru
 - **Contrast.** 4.5:1 for text, 3:1 for large text, UI and focus indicators, **measured in both
   themes** — see [frontend-styling.md](frontend-styling.md).
 - **Colour alone never carries meaning.** Motus marks letter states with relief as well.
-- **Motion.** Every animation, transition or smooth scroll has a `prefers-reduced-motion` fallback
-  (`motion-safe:` / `motion-reduce:`).
+- **Motion.** A global rule in `assets/styles/app.css` neutralises animations, transitions and smooth
+  scrolling under `prefers-reduced-motion`. Movement driven by JavaScript needs its own fallback.
 - **Reflow.** No horizontal scrolling and no lost content at 320 px wide or at 200 % zoom.
 - **New windows.** A `target="_blank"` link says so in its accessible name.
 - **Kit components keep their accessibility.** Modals go through `Dialog` — see

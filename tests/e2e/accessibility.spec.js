@@ -128,3 +128,58 @@ for (const colorScheme of ['light', 'dark']) {
         });
     });
 }
+
+test.describe('reduced motion', () => {
+    test.use({ contextOptions: { reducedMotion: 'reduce' } });
+
+    test('nothing on the homepage moves', async ({ page }) => {
+        await open(page, '/');
+
+        const moving = await page.evaluate(() => {
+            const longest = (durations) => Math.max(...durations.split(',').map(parseFloat));
+
+            return [...document.querySelectorAll('*')]
+                .filter((element) => {
+                    const style = getComputedStyle(element);
+
+                    return (
+                        style.scrollBehavior === 'smooth' ||
+                        longest(style.transitionDuration) > 0.001 ||
+                        longest(style.animationDuration) > 0.001
+                    );
+                })
+                .map((element) => element.outerHTML.slice(0, 80));
+        });
+
+        expect(moving).toEqual([]);
+    });
+
+    // dialog_controller.js waits for `transitionend`: removing transitions altogether would
+    // leave the trigger announcing the wrong state.
+    test('a dialog still announces that it opens and closes', async ({ page }) => {
+        await open(page, '/app/taquin');
+        const trigger = page.locator('[data-dialog-target="trigger"]').first();
+
+        await trigger.click();
+        await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+
+        await page.keyboard.press('Escape');
+        await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    });
+});
+
+test('the app names fit in their tiles at 320 px', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await open(page, '/');
+
+    const tile = page.getByRole('link', { name: 'Taquin' });
+    // Longest name in production; the seeded row only carries a short one.
+    const overflows = await tile.evaluate((link) => {
+        const label = link.querySelector('span:last-child');
+        label.textContent = 'Cookbook';
+
+        return label.getBoundingClientRect().width > link.clientWidth;
+    });
+
+    expect(overflows).toBe(false);
+});
