@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace App\Tests\Smoke;
 
 use App\Entity\App;
+use App\Entity\Experience;
+use App\Entity\PersonalProject;
+use App\Entity\SiteContent;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Tools\SchemaTool;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
@@ -214,6 +217,53 @@ final class AccessibilityTest extends WebTestCase
         $crawler = $this->client->request('GET', '/');
 
         self::assertSame(0, $crawler->filter('a:not([href])')->count());
+    }
+
+    private function seedHomepageContent(): void
+    {
+        /** @var EntityManagerInterface $em */
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        $em->persist((new SiteContent())->setAboutText('Une présentation.')->setCvFileName('cv.pdf')->setCvOriginalName('CV.pdf'));
+        $em->persist((new Experience())
+            ->setCompany('Acme')
+            ->setPosition('Développeur')
+            ->setStartDate(new \DateTime('2018-02-21'))
+            ->setEndDate(new \DateTime('2024-08-17'))
+            ->setTags(['tags' => ['PHP']]));
+        $em->persist((new PersonalProject())
+            ->setName('Projet')
+            ->setUrl('https://example.test')
+            ->setFileName('projet.png')
+            ->setTags(['tags' => ['PHP']]));
+        $em->flush();
+    }
+
+    public function testHomepageLinksOpeningANewWindowSaySo(): void
+    {
+        $this->seedHomepageContent();
+
+        $links = $this->client->request('GET', '/')->filter('a[target="_blank"]');
+
+        self::assertCount(3, $links);
+        foreach ($links->each(static fn (Crawler $link): string => $link->text()) as $name) {
+            self::assertStringContainsString('(nouvelle fenêtre)', $name);
+        }
+    }
+
+    public function testExperienceDatesAreInFrench(): void
+    {
+        $this->seedHomepageContent();
+
+        $crawler = $this->client->request('GET', '/');
+
+        self::assertSame('févr. 2018 - août 2024', $crawler->filter('#experience li header')->text());
+    }
+
+    public function testHomepageLeadsToTheContactForm(): void
+    {
+        $crawler = $this->client->request('GET', '/');
+
+        self::assertSame('Me contacter', $crawler->filter('a[href="/contact"]')->text());
     }
 
     /**
