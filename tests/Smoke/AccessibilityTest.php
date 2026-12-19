@@ -193,14 +193,13 @@ final class AccessibilityTest extends WebTestCase
         self::assertSame(4, $crawler->filter('[role="tabpanel"][aria-labelledby]')->count());
     }
 
-    /**
-     * A7 — le portrait et les vignettes de projets n'avaient pas d'attribut alt.
-     */
     public function testEveryImageCarriesAnAltAttribute(): void
     {
+        $this->seedHomepageContent();
+
         $crawler = $this->client->request('GET', '/');
 
-        self::assertGreaterThan(0, $crawler->filter('img')->count());
+        self::assertCount(2, $crawler->filter('img'), 'Le portrait et la vignette du projet.');
 
         $withoutAlt = array_filter($crawler->filter('img')->each(
             static fn (Crawler $img): ?string => null === $img->attr('alt') ? $img->attr('src') : null
@@ -214,6 +213,8 @@ final class AccessibilityTest extends WebTestCase
      */
     public function testHomepageHasNoAnchorWithoutHref(): void
     {
+        $this->seedHomepageContent();
+
         $crawler = $this->client->request('GET', '/');
 
         self::assertSame(0, $crawler->filter('a:not([href])')->count());

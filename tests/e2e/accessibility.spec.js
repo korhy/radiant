@@ -29,6 +29,13 @@ const PAGES = [
     ['the sign-in form', '/login'],
 ];
 
+/** An error page can be perfectly accessible: without this check, a 500 passes the audit. */
+async function open(page, path) {
+    const response = await page.goto(path);
+
+    expect(response.status(), `${path} must render`).toBe(200);
+}
+
 /** Violations as readable lines, so a failure names the rule and the offending nodes. */
 async function violationsOf(page) {
     const { violations } = await new AxeBuilder({ page })
@@ -68,11 +75,19 @@ for (const colorScheme of ['light', 'dark']) {
 
         for (const [name, path] of PAGES) {
             test(`${name} has no WCAG 2.1 AA violation`, async ({ page }) => {
-                await page.goto(path);
+                await open(page, path);
 
                 expect(await violationsOf(page)).toEqual([]);
             });
         }
+
+        test('the homepage is audited with every section filled', async ({ page }) => {
+            await open(page, '/');
+
+            for (const section of ['#about p', '#experience h3', '#projects h3', '#projects img']) {
+                await expect(page.locator(section).first()).toBeVisible();
+            }
+        });
 
         /**
          * The cards appended by the infinite scroll are the same markup as the first screen
@@ -83,7 +98,7 @@ for (const colorScheme of ['light', 'dark']) {
          * transitions, not states, and a short document used to stop producing them halfway.
          */
         test('the recipe list stays conformant once scrolled', async ({ page }) => {
-            await page.goto('/app/cookbook');
+            await open(page, '/app/cookbook');
 
             expect(await loadEveryRecipe(page)).toBe(EVERY_RECIPE);
             expect(await violationsOf(page)).toEqual([]);
