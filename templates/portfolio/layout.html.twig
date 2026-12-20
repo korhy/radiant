@@ -6,7 +6,7 @@
    to stay outside the <main> landmark that base.html.twig provides. #}
 {% block main %}
     <div class="lg:flex lg:justify-between lg:gap-4">
-        <header class="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-1/2 lg:flex-col lg:justify-between lg:py-24">
+        <header class="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-1/2 lg:flex-col lg:py-24">
             <div>
                 <div class="flex justify-between gap-1 flex-row">
                     <div class="basis-1/6"><img class="rounded-2xl max-h-24" src="{{ asset('images/moi.jpeg') }}" alt="Portrait de Clément BOUDINEL">
@@ -20,7 +20,6 @@
                 {{ include('portfolio/header/nav.html.twig') }}
                 {{ include('portfolio/header/streamdeck.html.twig') }}
             </div>
-            {{ include('portfolio/footer/network.html.twig') }}
         </header>
         <main class="pt-12 lg:w-1/2 lg:py-24">
             {{ include('portfolio/section/about.html.twig') }}

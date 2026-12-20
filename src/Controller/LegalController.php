@@ -15,4 +15,10 @@ final class LegalController extends AbstractController
     {
         return $this->render('legal/index.html.twig');
     }
+
+    #[Route('/conditions-utilisation', name: 'terms')]
+    public function terms(): Response
+    {
+        return $this->render('legal/terms.html.twig');
+    }
 }

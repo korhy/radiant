@@ -9,10 +9,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 {% endblock %}
 
-{# On mobile the app fills the screen: drop the base wrapper margins and hide the
-   footer, which would make the document scrollable. Desktop unchanged. #}
+{# On mobile the app fills the screen: drop the base wrapper margins, so the footer
+   starts right below the fold. Desktop unchanged. #}
 {% block layout_wrapper_class %}font-sans md:mx-auto md:min-h-screen md:max-w-screen-xl md:px-12 md:py-20 lg:px-24 lg:py-0{% endblock %}
-{% block footer_class %}hidden md:block{% endblock %}
 
 {% block body %}
 <div class="motus-app md:flex md:justify-center md:items-center md:min-h-screen"

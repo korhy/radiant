@@ -1,0 +1,32 @@
+{% extends 'legal/layout.html.twig' %}
+
+{% block legal_title %}Plan du site{% endblock %}
+
+{% block legal_content %}
+    <section class="mb-8">
+        <h2 class="text-lg font-semibold text-content mb-3">Pages</h2>
+        <ul class="space-y-2">
+            <li><a href="{{ path('homepage') }}" class="text-brand-fg underline hover:text-brand-fg-em transition-colors">Accueil</a></li>
+            <li><a href="{{ path('contact') }}" class="text-brand-fg underline hover:text-brand-fg-em transition-colors">Contact</a></li>
+        </ul>
+    </section>
+
+    {% if apps is not empty %}
+        <section class="mb-8">
+            <h2 class="text-lg font-semibold text-content mb-3">Mini-applications</h2>
+            <ul class="space-y-2">
+                {% for app_entry in apps %}
+                    <li><a href="{{ path(app_entry.route) }}" class="text-brand-fg underline hover:text-brand-fg-em transition-colors">{{ app_entry.label }}</a></li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+
+    <section>
+        <h2 class="text-lg font-semibold text-content mb-3">Informations</h2>
+        <ul class="space-y-2">
+            <li><a href="{{ path('legal') }}" class="text-brand-fg underline hover:text-brand-fg-em transition-colors">Mentions légales</a></li>
+            <li><a href="{{ path('terms') }}" class="text-brand-fg underline hover:text-brand-fg-em transition-colors">Conditions d'utilisation</a></li>
+        </ul>
+    </section>
+{% endblock %}

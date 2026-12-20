@@ -72,9 +72,11 @@ final class PublicRoutesTest extends WebTestCase
         yield 'motus' => ['/app/motus'];
         yield 'contact' => ['/contact'];
         yield 'mentions légales' => ['/mentions-legales'];
+        yield "conditions d'utilisation" => ['/conditions-utilisation'];
+        yield 'plan du site' => ['/plan-du-site'];
         yield 'connexion' => ['/login'];
         yield 'robots' => ['/robots.txt'];
-        yield 'plan du site' => ['/sitemap.xml'];
+        yield 'sitemap' => ['/sitemap.xml'];
     }
 
     /**
@@ -118,8 +120,19 @@ final class PublicRoutesTest extends WebTestCase
             'https://clementboudinel.fr/',
             'https://clementboudinel.fr/contact',
             'https://clementboudinel.fr/mentions-legales',
+            'https://clementboudinel.fr/conditions-utilisation',
+            'https://clementboudinel.fr/plan-du-site',
             'https://clementboudinel.fr/app/taquin',
         ], $locations);
+    }
+
+    public function testTheSiteMapPageListsTheApps(): void
+    {
+        $this->seedStreamDeckTile('taquin', 'taquin');
+
+        $crawler = $this->client->request('GET', '/plan-du-site');
+
+        self::assertSame('Taquin', $crawler->filter('main a[href="/app/taquin"]')->text());
     }
 
     public function testRobotsPointsToTheSitemap(): void
@@ -141,7 +154,7 @@ final class PublicRoutesTest extends WebTestCase
     {
         $titles = [];
 
-        foreach (['/', '/app/taquin', '/app/motus', '/contact', '/mentions-legales'] as $path) {
+        foreach (['/', '/app/taquin', '/app/motus', '/contact', '/mentions-legales', '/conditions-utilisation', '/plan-du-site'] as $path) {
             $crawler = $this->client->request('GET', $path);
             $titles[$path] = $crawler->filter('title')->text();
         }

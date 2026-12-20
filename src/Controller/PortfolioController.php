@@ -29,7 +29,6 @@ final class PortfolioController extends AbstractController
             'experiences' => $experienceRepository->findAllOrderedByStartDate(),
             'projects' => $personalProjectRepository->findAllOrderedByCreation(),
             'apps' => $appRepository->findAllOrderedByPosition(),
-            'site_content' => $siteContent,
             'about_segments' => $highlightParser->parse(trim((string) $siteContent?->getAboutText())),
         ]);
     }

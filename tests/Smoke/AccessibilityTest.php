@@ -363,6 +363,8 @@ final class AccessibilityTest extends WebTestCase
         yield 'recette' => ['/app/cookbook/recipe/42'];
         yield 'contact' => ['/contact'];
         yield 'mentions légales' => ['/mentions-legales'];
+        yield "conditions d'utilisation" => ['/conditions-utilisation'];
+        yield 'plan du site' => ['/plan-du-site'];
         yield 'connexion' => ['/login'];
     }
 

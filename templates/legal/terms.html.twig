@@ -1,0 +1,46 @@
+{% extends 'legal/layout.html.twig' %}
+
+{% block legal_title %}Conditions d'utilisation{% endblock %}
+
+{% block legal_content %}
+    <section class="mb-8">
+        <h2 class="text-lg font-semibold text-content mb-3">Objet</h2>
+        <p>Ces conditions encadrent l'utilisation du site clementboudinel.fr, portfolio personnel de Clément BOUDINEL, et des mini-applications qu'il propose. En naviguant sur le site, vous les acceptez.</p>
+    </section>
+
+    <section class="mb-8">
+        <h2 class="text-lg font-semibold text-content mb-3">Accès au site</h2>
+        <p>Le site est gratuit et accessible sans création de compte. Il est fourni en l'état, à titre de démonstration : il peut évoluer, être interrompu ou perdre une fonction sans préavis.</p>
+    </section>
+
+    <section class="mb-8">
+        <h2 class="text-lg font-semibold text-content mb-3">Usage des services</h2>
+        <p>Utilisez le site et ses mini-applications normalement. Ne cherchez pas à perturber leur fonctionnement, à contourner leurs protections, à accéder à l'administration ou à envoyer des messages automatisés ou abusifs par le formulaire de contact.</p>
+    </section>
+
+    <section class="mb-8">
+        <h2 class="text-lg font-semibold text-content mb-3">Propriété intellectuelle</h2>
+        <p>Les règles applicables aux contenus du site figurent dans les <a href="{{ path('legal') }}" class="text-brand-fg underline hover:text-brand-fg-em transition-colors">mentions légales</a>. Les marques et logos cités appartiennent à leurs propriétaires respectifs.</p>
+    </section>
+
+    <section class="mb-8">
+        <h2 class="text-lg font-semibold text-content mb-3">Responsabilité</h2>
+        <p>Les informations publiées le sont avec soin, sans garantie d'exactitude ni d'exhaustivité. Les recettes du Cookbook sont données à titre indicatif : vérifiez vous-même les ingrédients, en particulier en cas d'allergie.</p>
+        <p class="mt-2">Dans les limites prévues par la loi, l'éditeur ne peut être tenu responsable d'un dommage résultant de l'utilisation du site ou de son indisponibilité.</p>
+    </section>
+
+    <section class="mb-8">
+        <h2 class="text-lg font-semibold text-content mb-3">Liens externes</h2>
+        <p>Le site renvoie vers des sites tiers, dont l'éditeur ne contrôle ni le contenu ni les pratiques.</p>
+    </section>
+
+    <section class="mb-8">
+        <h2 class="text-lg font-semibold text-content mb-3">Données personnelles</h2>
+        <p>Le traitement de vos données, les cookies et le stockage local sont décrits dans les <a href="{{ path('legal') }}" class="text-brand-fg underline hover:text-brand-fg-em transition-colors">mentions légales</a>.</p>
+    </section>
+
+    <section>
+        <h2 class="text-lg font-semibold text-content mb-3">Modification et droit applicable</h2>
+        <p>Ces conditions peuvent être modifiées ; la version en ligne au moment de votre visite s'applique. Elles sont soumises au droit français.</p>
+    </section>
+{% endblock %}

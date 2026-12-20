@@ -26,6 +26,8 @@ const PAGES = [
     ['the recipe list', '/app/cookbook'],
     ['the contact form', '/contact'],
     ['the legal notice', '/mentions-legales'],
+    ['the terms of use', '/conditions-utilisation'],
+    ['the site map', '/plan-du-site'],
     ['the sign-in form', '/login'],
 ];
 
@@ -80,6 +82,15 @@ for (const colorScheme of ['light', 'dark']) {
                 expect(await violationsOf(page)).toEqual([]);
             });
         }
+
+        test('the not-found page has no WCAG 2.1 AA violation and keeps the footer', async ({ page }) => {
+            const response = await page.goto('/page-inexistante');
+
+            expect(response.status()).toBe(404);
+            await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page introuvable');
+            await expect(page.getByRole('contentinfo')).toBeVisible();
+            expect(await violationsOf(page)).toEqual([]);
+        });
 
         test('the homepage is audited with every section filled', async ({ page }) => {
             await open(page, '/');
@@ -182,4 +193,47 @@ test('the app names fit in their tiles at 320 px', async ({ page }) => {
     });
 
     expect(overflows).toBe(false);
+});
+
+for (const [name, path] of PAGES) {
+    for (const width of [320, 768]) {
+        test(`${name}: the footer is reachable and uncovered at ${width} px`, async ({ page }) => {
+            await page.setViewportSize({ width, height: 640 });
+            await open(page, path);
+
+            expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+
+            // The wheel, not scrollIntoView: a script still scrolls a page whose overflow is hidden.
+            await page.mouse.move(160, 300);
+            await expect(async () => {
+                await page.mouse.wheel(0, 5000);
+                await expect(page.getByRole('contentinfo')).toBeInViewport({ ratio: 0.95, timeout: 500 });
+            }).toPass();
+
+            const covered = await page.getByRole('contentinfo').evaluate((footer) =>
+                [...footer.querySelectorAll('a')]
+                    .filter((link) => {
+                        const { left, right, top, bottom } = link.getBoundingClientRect();
+                        const corners = [[left, top], [right, top], [left, bottom], [right, bottom]];
+                        // 4 px in: the very corner of a rounded button is not part of it.
+                        const inset = (value, from, to) => Math.min(Math.max(value, from + 4), to - 4);
+
+                        return corners.some(
+                            ([x, y]) => !link.contains(document.elementFromPoint(inset(x, left, right), inset(y, top, bottom))),
+                        );
+                    })
+                    .map((link) => link.textContent.trim()),
+            );
+            expect(covered).toEqual([]);
+        });
+    }
+}
+
+test('Motus still fills a phone screen, with the footer below it', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 667 });
+    await open(page, '/app/motus');
+
+    const keyboard = await page.locator('[data-motus-target="keyboard"]').boundingBox();
+    expect(keyboard.y + keyboard.height).toBeLessThanOrEqual(667);
+    await expect(page.getByRole('contentinfo')).not.toBeInViewport();
 });

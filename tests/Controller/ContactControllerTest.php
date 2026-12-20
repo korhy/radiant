@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller;
 
+use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Tools\SchemaTool;
 use Psr\Cache\CacheItemPoolInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -42,7 +44,7 @@ final class ContactControllerTest extends WebTestCase
 
     public function testAnInvalidSubmissionSendsNothing(): void
     {
-        $client = static::createClient();
+        $client = $this->createClientWithSchema();
 
         $crawler = $client->request('GET', '/contact');
 
@@ -146,11 +148,28 @@ final class ContactControllerTest extends WebTestCase
     }
 
     /**
+     * The footer reads the site content on every page, the form's included.
+     */
+    private function createClientWithSchema(): KernelBrowser
+    {
+        $client = static::createClient();
+
+        /** @var EntityManagerInterface $em */
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        $metadata = $em->getMetadataFactory()->getAllMetadata();
+        $tool = new SchemaTool($em);
+        $tool->dropSchema($metadata);
+        $tool->createSchema($metadata);
+
+        return $client;
+    }
+
+    /**
      * The counters live in a file cache that outlives the test run.
      */
     private function createClientWithFreshLimiter(): KernelBrowser
     {
-        $client = static::createClient();
+        $client = $this->createClientWithSchema();
         $pool = static::getContainer()->get('cache.rate_limiter');
         self::assertInstanceOf(CacheItemPoolInterface::class, $pool);
         $pool->clear();

@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Page introuvable — Clément BOUDINEL{% endblock %}
+
+{% block body %}
+    <div class="max-w-2xl mx-auto py-24">
+        <h1 class="text-3xl font-bold text-content-high mb-6">Page introuvable</h1>
+        <p>Cette page n'existe pas ou a été déplacée.</p>
+        <a href="{{ path('homepage') }}" class="mt-8 inline-block py-1 font-medium text-brand-fg underline underline-offset-4 hover:text-brand-fg-em">Retour à l'accueil</a>
+    </div>
+{% endblock %}

@@ -57,6 +57,8 @@ The site is a professional showcase, so the quality of the code and of the deliv
 | `cookbook_recipe` | GET | `/app/cookbook/recipe/{id}` | Recipe detail |
 | `contact` | GET/POST | `/contact` | Contact form |
 | `legal` | GET | `/mentions-legales` | Legal notice |
+| `terms` | GET | `/conditions-utilisation` | Terms of use |
+| `sitemap_page` | GET | `/plan-du-site` | Site map for visitors (`/sitemap.xml` is for crawlers) |
 | `app_login` | GET/POST | `/login` | Admin sign-in |
 | `app_logout` | GET | `/logout` | Sign-out |
 | `admin` | GET | `/admin` | EasyAdmin dashboard (`ROLE_ADMIN`) |
@@ -207,7 +209,7 @@ patch, `type!:` the major. Commit subjects are load-bearing; write them delibera
 │   ├── app/                    # one directory per mini-app
 │   ├── components/             # shadcn kit components + underscore-prefixed partials
 │   ├── contact/ email/ legal/ security/
-│   └── portfolio/              # homepage layout, header, sections, footer
+│   └── portfolio/              # homepage layout, header, sections
 ├── tests/
 │   ├── Controller/             # pages and forms, through the HTTP client
 │   ├── e2e/                    # Playwright + axe, both themes
