@@ -56,7 +56,8 @@ variation :
   [../business/radiant.md](../business/radiant.md).
 
 Quand un composant a besoin de **données**, ne pas interroger la base dans le gabarit : le contrôleur
-les passe. Repositories uniquement, jamais de Doctrine dans Twig.
+les passe. Repositories uniquement, jamais de Doctrine dans Twig. Seule exception, les composants du
+layout de base : voir [components-shadcn.md](components-shadcn.md).
 
 ## Accessibility (mandatory)
 

@@ -11,13 +11,21 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class SitemapController extends AbstractController
 {
-    private const PAGES = ['homepage', 'contact', 'legal'];
+    private const PAGES = ['homepage', 'contact', 'legal', 'terms', 'sitemap_page'];
 
     #[Route('/sitemap.xml', name: 'sitemap', format: 'xml')]
     public function sitemap(AppRepository $appRepository): Response
     {
         return $this->render('sitemap/sitemap.xml.twig', [
             'pages' => self::PAGES,
+            'apps' => $appRepository->findAllOrderedByPosition(),
+        ]);
+    }
+
+    #[Route('/plan-du-site', name: 'sitemap_page')]
+    public function page(AppRepository $appRepository): Response
+    {
+        return $this->render('sitemap/index.html.twig', [
             'apps' => $appRepository->findAllOrderedByPosition(),
         ]);
     }

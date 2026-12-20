@@ -42,7 +42,9 @@ export default defineConfig({
               },
               {
                   command: 'symfony server:start --no-tls --port=8000',
-                  url: `${baseURL}/mentions-legales`,
+                  // Polled before globalSetup builds the schema: it must answer without the
+                  // database, which every page with the footer reads.
+                  url: `${baseURL}/robots.txt`,
                   reuseExistingServer: !process.env.CI,
                   timeout: 120_000,
                   // The Symfony CLI streams an access log with no switch to silence it;

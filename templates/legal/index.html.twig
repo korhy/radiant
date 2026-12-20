@@ -1,60 +1,55 @@
-{% extends 'base.html.twig' %}
+{% extends 'legal/layout.html.twig' %}
 
-{% block title %}Mentions légales — Clément BOUDINEL{% endblock %}
+{% block legal_title %}Mentions légales{% endblock %}
 
-{% block body %}
-    <div class="max-w-2xl mx-auto py-24">
-        <a href="{{ path('homepage') }}" class="inline-flex items-center gap-2 text-sm text-content-low hover:text-brand-fg transition-colors mb-10">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-4">
-                <path fill-rule="evenodd" d="M17 10a.75.75 0 0 1-.75.75H5.612l4.158 3.96a.75.75 0 1 1-1.04 1.08l-5.5-5.25a.75.75 0 0 1 0-1.08l5.5-5.25a.75.75 0 1 1 1.04 1.08L5.612 9.25H16.25A.75.75 0 0 1 17 10Z" clip-rule="evenodd" />
-            </svg>
-            Retour
-        </a>
+{% block legal_content %}
+    <section class="mb-8">
+        <h2 class="text-lg font-semibold text-content mb-3">Éditeur du site</h2>
+        <p>Clément BOUDINEL</p>
+        <p>Personne physique — Particulier</p>
+        <p class="mt-2">
+            Contact :
+            <a href="mailto:clementboudinel@gmail.com" class="text-brand-fg hover:text-brand-fg-em transition-colors">
+                clementboudinel@gmail.com
+            </a>
+        </p>
+    </section>
 
-        <h1 class="text-3xl font-bold text-content-high mb-10">Mentions légales</h1>
+    <section class="mb-8">
+        <h2 class="text-lg font-semibold text-content mb-3">Hébergement</h2>
+        <p>OVH SAS</p>
+        <p>2 rue Kellermann — 59100 Roubaix, France</p>
+        <p>
+            <a href="https://www.ovhcloud.com" target="_blank" rel="noopener noreferrer" class="text-brand-fg hover:text-brand-fg-em transition-colors">
+                www.ovhcloud.com
+            </a>
+        </p>
+    </section>
 
-        <section class="mb-8">
-            <h2 class="text-lg font-semibold text-content mb-3">Éditeur du site</h2>
-            <p>Clément BOUDINEL</p>
-            <p>Personne physique — Particulier</p>
-            <p class="mt-2">
-                Contact :
-                <a href="mailto:clementboudinel@gmail.com" class="text-brand-fg hover:text-brand-fg-em transition-colors">
-                    clementboudinel@gmail.com
-                </a>
-            </p>
-        </section>
+    <section class="mb-8">
+        <h2 class="text-lg font-semibold text-content mb-3">Propriété intellectuelle</h2>
+        <p>L'ensemble du contenu de ce site (textes, images, code) est la propriété exclusive de Clément BOUDINEL, sauf mention contraire. Toute reproduction est interdite sans autorisation préalable.</p>
+    </section>
 
-        <section class="mb-8">
-            <h2 class="text-lg font-semibold text-content mb-3">Hébergement</h2>
-            <p>OVH SAS</p>
-            <p>2 rue Kellermann — 59100 Roubaix, France</p>
-            <p>
-                <a href="https://www.ovhcloud.com" target="_blank" rel="noopener noreferrer" class="text-brand-fg hover:text-brand-fg-em transition-colors">
-                    www.ovhcloud.com
-                </a>
-            </p>
-        </section>
+    <section class="mb-8">
+        <h2 class="text-lg font-semibold text-content mb-3">Données personnelles</h2>
+        <p>Le formulaire de contact transmet votre nom, votre adresse email et votre message à Clément BOUDINEL, uniquement pour vous répondre. L'envoi passe par le prestataire Mailjet. Ces échanges sont conservés le temps de traiter votre demande et d'assurer son suivi, puis supprimés.</p>
+        <p class="mt-2">Pour limiter les envois abusifs, votre adresse IP sert à compter vos messages pendant quelques heures au plus. Elle peut aussi figurer dans les journaux techniques du serveur, conservés le temps nécessaire à la sécurité et au dépannage du site. Le trafic du site passe par Cloudflare, société établie aux États-Unis.</p>
+        <p class="mt-2">Ces traitements reposent sur l'intérêt légitime de l'éditeur : répondre aux messages reçus et protéger le site contre les abus.</p>
+        <p class="mt-2">
+            Vous pouvez demander l'accès à vos données, leur rectification, leur effacement ou la limitation de leur traitement, et vous opposer à celui-ci, en écrivant à l'adresse de contact ci-dessus. Vous pouvez aussi adresser une réclamation à la
+            <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer" class="text-brand-fg underline hover:text-brand-fg-em transition-colors">CNIL<span class="sr-only"> (nouvelle fenêtre)</span></a>.
+        </p>
+    </section>
 
-        <section class="mb-8">
-            <h2 class="text-lg font-semibold text-content mb-3">Propriété intellectuelle</h2>
-            <p>L'ensemble du contenu de ce site (textes, images, code) est la propriété exclusive de Clément BOUDINEL, sauf mention contraire. Toute reproduction est interdite sans autorisation préalable.</p>
-        </section>
-
-        <section class="mb-8">
-            <h2 class="text-lg font-semibold text-content mb-3">Données personnelles</h2>
-            <p>Le formulaire de contact transmet votre nom, votre adresse email et votre message à Clément BOUDINEL, uniquement pour vous répondre. L'envoi passe par le prestataire Mailjet. Ces échanges sont conservés le temps de traiter votre demande et d'assurer son suivi, puis supprimés.</p>
-            <p class="mt-2">Pour limiter les envois abusifs, votre adresse IP sert à compter vos messages pendant quelques heures au plus. Elle peut aussi figurer dans les journaux techniques du serveur, conservés le temps nécessaire à la sécurité et au dépannage du site. Le trafic du site passe par Cloudflare, société établie aux États-Unis.</p>
-            <p class="mt-2">Ces traitements reposent sur l'intérêt légitime de l'éditeur : répondre aux messages reçus et protéger le site contre les abus.</p>
-            <p class="mt-2">
-                Vous pouvez demander l'accès à vos données, leur rectification, leur effacement ou la limitation de leur traitement, et vous opposer à celui-ci, en écrivant à l'adresse de contact ci-dessus. Vous pouvez aussi adresser une réclamation à la
-                <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer" class="text-brand-fg underline hover:text-brand-fg-em transition-colors">CNIL<span class="sr-only"> (nouvelle fenêtre)</span></a>.
-            </p>
-        </section>
-
-        <section>
-            <h2 class="text-lg font-semibold text-content mb-3">Cookies et stockage local</h2>
-            <p>Ce site n'utilise aucun cookie publicitaire ni de mesure d'audience. Un cookie de session, strictement nécessaire, est déposé lors de l'envoi du formulaire de contact. Le jeu Motus enregistre votre partie dans votre navigateur.</p>
-        </section>
-    </div>
+    <section>
+        <h2 class="text-lg font-semibold text-content mb-3">Cookies et stockage local</h2>
+        <p>Ce site n'utilise aucun cookie publicitaire ni de mesure d'audience.</p>
+        <p class="mt-2">Deux éléments peuvent être enregistrés dans votre navigateur :</p>
+        <ul class="mt-2 list-disc pl-5">
+            <li>un cookie de session, déposé lors de l'envoi du formulaire de contact pour afficher la confirmation, ou lors de la connexion à l'administration du site ;</li>
+            <li>votre partie de Motus en cours, gardée dans le stockage local pour que vous puissiez la reprendre dans la journée.</li>
+        </ul>
+        <p class="mt-2">Ils sont strictement nécessaires aux fonctions que vous utilisez : la loi ne demande pas votre consentement, et aucun bandeau ne s'affiche. Vous pouvez les effacer à tout moment depuis les réglages de votre navigateur.</p>
+    </section>
 {% endblock %}
