@@ -40,6 +40,17 @@ async function open(page, path) {
 
 /** Violations as readable lines, so a failure names the rule and the offending nodes. */
 async function violationsOf(page) {
+    // A colour caught halfway through a transition fails the contrast rule: Taquin fades its tiles
+    // in when it shuffles. Endless animations never finish, so they are not waited for.
+    await page.evaluate(() =>
+        Promise.allSettled(
+            document
+                .getAnimations()
+                .filter((animation) => Number.isFinite(animation.effect.getComputedTiming().endTime))
+                .map((animation) => animation.finished),
+        ),
+    );
+
     const { violations } = await new AxeBuilder({ page })
         .withTags(WCAG_AA)
         .exclude('.sf-toolbar')
@@ -205,26 +216,28 @@ for (const [name, path] of PAGES) {
 
             // The wheel, not scrollIntoView: a script still scrolls a page whose overflow is hidden.
             await page.mouse.move(160, 300);
+            // Scrolled and measured together: the recipe list grows as it is scrolled, and pushes
+            // the footer away again until its last page is loaded.
             await expect(async () => {
                 await page.mouse.wheel(0, 5000);
                 await expect(page.getByRole('contentinfo')).toBeInViewport({ ratio: 0.95, timeout: 500 });
-            }).toPass();
 
-            const covered = await page.getByRole('contentinfo').evaluate((footer) =>
-                [...footer.querySelectorAll('a')]
-                    .filter((link) => {
-                        const { left, right, top, bottom } = link.getBoundingClientRect();
-                        const corners = [[left, top], [right, top], [left, bottom], [right, bottom]];
-                        // 4 px in: the very corner of a rounded button is not part of it.
-                        const inset = (value, from, to) => Math.min(Math.max(value, from + 4), to - 4);
+                const covered = await page.getByRole('contentinfo').evaluate((footer) =>
+                    [...footer.querySelectorAll('a')]
+                        .filter((link) => {
+                            const { left, right, top, bottom } = link.getBoundingClientRect();
+                            const corners = [[left, top], [right, top], [left, bottom], [right, bottom]];
+                            // 4 px in: the very corner of a rounded button is not part of it.
+                            const inset = (value, from, to) => Math.min(Math.max(value, from + 4), to - 4);
 
-                        return corners.some(
-                            ([x, y]) => !link.contains(document.elementFromPoint(inset(x, left, right), inset(y, top, bottom))),
-                        );
-                    })
-                    .map((link) => link.textContent.trim()),
-            );
-            expect(covered).toEqual([]);
+                            return corners.some(
+                                ([x, y]) => !link.contains(document.elementFromPoint(inset(x, left, right), inset(y, top, bottom))),
+                            );
+                        })
+                        .map((link) => link.textContent.trim()),
+                );
+                expect(covered).toEqual([]);
+            }).toPass({ timeout: 15_000 });
         });
     }
 }
