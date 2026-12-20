@@ -57,6 +57,9 @@ l'identité du portfolio sans être retouché.
 `src/Twig/Components/`, sans configuration supplémentaire. Y mettre de la présentation, jamais une
 requête Doctrine — la donnée arrive du contrôleur.
 
+**Exception : un composant rendu par `base.html.twig`** (`SiteFooter`) charge sa donnée lui-même, par
+un repository injecté. Aucun contrôleur ne peut la garantir sur toutes les pages.
+
 ## Quand le kit n'a pas le bon composant
 
 Le kit d'abord — mais **prendre un composant pour ce qu'il fait, pas pour son nom**. Une aide
