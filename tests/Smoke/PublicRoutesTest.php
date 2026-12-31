@@ -14,6 +14,7 @@ use Symfony\Component\HttpClient\Exception\TransportException;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\MockResponse;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 /**
  * Minimal safety net: every public route must render without an exception.
@@ -24,6 +25,8 @@ use Symfony\Component\HttpFoundation\Response;
  */
 final class PublicRoutesTest extends WebTestCase
 {
+    private const EXTERNAL_URL = 'https://gestion-bachelor.clementboudinel.fr/';
+
     private KernelBrowser $client;
 
     protected function setUp(): void
@@ -59,6 +62,19 @@ final class PublicRoutesTest extends WebTestCase
             ->setPosition(1);
 
         $em->persist($app);
+        $em->flush();
+    }
+
+    private function seedExternalTile(): void
+    {
+        /** @var EntityManagerInterface $em */
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+
+        $em->persist((new App())
+            ->setSlug('gestion-bachelor')
+            ->setLabel('Planning Educ’')
+            ->setUrl(self::EXTERNAL_URL)
+            ->setPosition(2));
         $em->flush();
     }
 
@@ -103,9 +119,58 @@ final class PublicRoutesTest extends WebTestCase
         );
     }
 
+    /**
+     * @dataProvider provideExternalTilePages
+     */
+    public function testAnExternalAppOpensInANewWindowAndSaysSo(string $path): void
+    {
+        $this->seedExternalTile();
+
+        $link = $this->client->request('GET', $path)->filter(sprintf('a[href="%s"]', self::EXTERNAL_URL));
+
+        self::assertResponseIsSuccessful();
+        self::assertCount(1, $link);
+        self::assertSame('_blank', $link->attr('target'));
+        self::assertSame('Planning Educ’ (nouvelle fenêtre)', $link->text());
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function provideExternalTilePages(): iterable
+    {
+        yield 'accueil' => ['/'];
+        yield 'plan du site' => ['/plan-du-site'];
+    }
+
+    /**
+     * @dataProvider provideDestinations
+     */
+    public function testAnAppNeedsExactlyOneDestination(?string $route, ?string $url, bool $valid): void
+    {
+        $app = (new App())->setSlug('app')->setLabel('App')->setRoute($route)->setUrl($url);
+
+        $violations = static::getContainer()->get(ValidatorInterface::class)->validate($app);
+
+        self::assertSame($valid, 0 === $violations->count());
+    }
+
+    /**
+     * @return iterable<string, array{?string, ?string, bool}>
+     */
+    public static function provideDestinations(): iterable
+    {
+        yield 'route seule' => ['taquin', null, true];
+        yield 'URL seule' => [null, self::EXTERNAL_URL, true];
+        yield 'aucune' => [null, null, false];
+        yield 'les deux' => ['taquin', self::EXTERNAL_URL, false];
+        yield 'schéma exécutable' => [null, 'javascript:alert(1)', false];
+    }
+
     public function testTheSitemapListsThePagesAndTheAppsOnTheProductionDomain(): void
     {
         $this->seedStreamDeckTile('taquin', 'taquin');
+        $this->seedExternalTile();
 
         $this->client->request('GET', '/sitemap.xml');
 

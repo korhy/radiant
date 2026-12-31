@@ -6,6 +6,8 @@ namespace App\Entity;
 
 use App\Repository\AppRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 #[ORM\Entity(repositoryClass: AppRepository::class)]
 class App
@@ -21,8 +23,15 @@ class App
     #[ORM\Column(length: 100)]
     private ?string $label = null;
 
-    #[ORM\Column(length: 100)]
+    /** Internal mini-app: the name of its Symfony route. Null when `url` is set. */
+    #[ORM\Column(length: 100, nullable: true)]
     private ?string $route = null;
+
+    /** App hosted elsewhere: the tile links straight to it. Null when `route` is set. */
+    #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\Length(max: 255)]
+    #[Assert\Url(protocols: ['https'], requireTld: true)]
+    private ?string $url = null;
 
     #[ORM\Column(nullable: true)]
     private ?int $position = null;
@@ -76,11 +85,34 @@ class App
         return $this->route;
     }
 
-    public function setRoute(string $route): static
+    public function setRoute(?string $route): static
     {
         $this->route = $route;
 
         return $this;
+    }
+
+    public function getUrl(): ?string
+    {
+        return $this->url;
+    }
+
+    public function setUrl(?string $url): static
+    {
+        $this->url = $url;
+
+        return $this;
+    }
+
+    /** With neither, the homepage throws; with both, the route would be silently ignored. */
+    #[Assert\Callback]
+    public function validateDestination(ExecutionContextInterface $context): void
+    {
+        if ((null === $this->route) === (null === $this->url)) {
+            $context->buildViolation('Renseignez soit une route, soit une URL externe.')
+                ->atPath('url')
+                ->addViolation();
+        }
     }
 
     public function getPosition(): ?int

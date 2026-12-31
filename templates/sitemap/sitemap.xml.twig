@@ -3,7 +3,8 @@
     {% for page in pages %}
         <url><loc>{{ site_url ~ path(page) }}</loc></url>
     {% endfor %}
-    {% for appEntry in apps %}
+    {# A sitemap may only list URLs of its own host. #}
+    {% for appEntry in apps|filter(appEntry => appEntry.url is null) %}
         <url><loc>{{ site_url ~ path(appEntry.route) }}</loc></url>
     {% endfor %}
 </urlset>

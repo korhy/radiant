@@ -17,11 +17,12 @@ quality on display matters as much as the feature itself.
 - **Admin** (`username`, `roles`, `password`, `email`) — the single login account.
   Implements `UserInterface` + `PasswordAuthenticatedUserInterface`; the provider in
   `security.yaml` resolves on **`username`**, not email.
-- **App** (`slug`, `label`, `route`, `position`, `description`, + 4 JSON columns `techStack`,
-  `challenges`, `improvements`, `resources`) — one row per mini-app. Drives both the Stream Deck
+- **App** (`slug`, `label`, `route`, `url`, `position`, `description`, + 4 JSON columns `techStack`,
+  `challenges`, `improvements`, `resources`) — one row per tile. Drives both the Stream Deck
   grid and the "Behind the scenes" drawer. `slug` is unique; `position` orders the grid
   (`AppRepository::findAllOrderedByPosition()`); `route` holds a **Symfony route name**, resolved
-  with `path()` in Twig.
+  with `path()` in Twig; `url` holds the `https://` address of an app hosted elsewhere. Set **exactly
+  one** of the two (`App::validateDestination()`).
 - **Experience** (`company`, `position`, `description`, `startDate`, `endDate`, `tags`) —
   a CV entry.
 - **SiteContent** (`aboutText`, `cvFile`/`cvFileName`/`cvOriginalName`, `updatedAt`) — **une seule
@@ -49,6 +50,11 @@ quality on display matters as much as the feature itself.
 So **every `App` row requires a matching `templates/components/_icon_<slug>.html.twig`**. A row
 without its partial throws on the homepage — not on the mini-app page, on the *homepage*. Likewise
 `route` must name an existing route or `path()` fails there too.
+
+**An app hosted elsewhere has a `url` and no `route`**: its tile opens the site in a new window, and
+it has no page, controller or drawer here. Link to a row with `appEntry.url ?? path(appEntry.route)`,
+announce the new window, and keep external rows out of `sitemap.xml`. Add the row by migration, with
+its icon partial.
 
 Each mini-app page passes `app_detail` to its template and includes
 `components/_app_detail_drawer.html.twig`; that shared drawer renders the four JSON columns.
@@ -81,7 +87,7 @@ network. Cookbook does not have to be running — when it is down the client rai
 
 ## Sitemap and robots
 
-`SitemapController` serves `/sitemap.xml` and `/robots.txt` from `app.site_url`. Every `App` row is listed
+`SitemapController` serves `/sitemap.xml` and `/robots.txt` from `app.site_url`. Every `App` row with a `route` is listed
 on its own; **add any other new public page to `SitemapController::PAGES`**. In production Cloudflare
 prepends its own rules for AI crawlers to `robots.txt`: change those in Cloudflare, not here.
 
