@@ -16,7 +16,7 @@
             <h2 class="text-lg font-semibold text-content mb-3">Mini-applications</h2>
             <ul class="space-y-2">
                 {% for app_entry in apps %}
-                    <li><a href="{{ path(app_entry.route) }}" class="text-brand-fg underline hover:text-brand-fg-em transition-colors">{{ app_entry.label }}</a></li>
+                    <li><a href="{{ app_entry.url ?? path(app_entry.route) }}"{% if app_entry.url %} target="_blank" rel="noopener noreferrer"{% endif %} class="text-brand-fg underline hover:text-brand-fg-em transition-colors">{{ app_entry.label }}{% if app_entry.url %}<span class="sr-only"> (nouvelle fenêtre)</span>{% endif %}</a></li>
                 {% endfor %}
             </ul>
         </section>

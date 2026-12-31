@@ -8,6 +8,9 @@ description: Scaffold a complete Stream Deck mini-app for Radiant — controller
 Taquin, Motus and Cookbook share one anatomy. This recipe reproduces it, including the pieces that
 fail **silently** when forgotten: the Stimulus registration and the accessibility coverage.
 
+An app hosted elsewhere needs only steps 3 and 5, with `url` instead of `route` — see
+[radiant.md](../../rules/business/radiant.md).
+
 A mini-app with real rules or an external service goes through `/feature`, whose plan points here.
 
 ## Step 0 — Read first

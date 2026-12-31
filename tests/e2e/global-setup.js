@@ -18,6 +18,8 @@ function console_(...args) {
 
 const rows = [
     "INSERT INTO app (slug, label, route, position) VALUES ('taquin', 'Taquin', 'taquin', 1)",
+    `INSERT INTO app (slug, label, url, position)
+     VALUES ('gestion-bachelor', 'Planning Educ’', 'https://gestion-bachelor.clementboudinel.fr/', 2)`,
     `INSERT INTO site_content (about_text, cv_file_name, cv_original_name)
      VALUES ('Développeur **Symfony** convaincu.', 'cv.pdf', 'CV.pdf')`,
     `INSERT INTO experience (company, position, description, start_date, end_date, tags)

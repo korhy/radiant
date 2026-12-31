@@ -136,7 +136,7 @@ Two operational traps worth knowing before you change anything:
    [naming.md](.claude/rules/technical/naming.md).
 8. **A Stimulus controller must be registered by hand** in `assets/bootstrap.js`, or it silently
    never runs — see [ux-stimulus-turbo.md](.claude/rules/technical/ux-stimulus-turbo.md).
-9. **Every `App` row needs its `_icon_<slug>.html.twig`** and a valid route, or the homepage throws —
+9. **Every `App` row needs its `_icon_<slug>.html.twig`** and a valid route or external `url`, or the homepage throws —
    see [radiant.md](.claude/rules/business/radiant.md).
 10. **Conventional Commits are load-bearing**: `release.yml` parses the commit subject to auto-tag
     semver (`feat:` → minor, `fix:` → patch, `type!:` → major). Write the subject deliberately.

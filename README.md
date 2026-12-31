@@ -30,7 +30,7 @@ The site is a professional showcase, so the quality of the code and of the deliv
 
 - **Portfolio** — experiences and personal projects read from the database and rendered server-side.
 - **Stream Deck** — the homepage grid linking to the mini-apps. Each tile resolves its icon partial
-  from the app's slug at render time.
+  from the app's slug at render time, and leads to a page here or to an app hosted elsewhere.
 - **Taquin** — a 4×4 sliding puzzle, fully keyboard-playable.
 - **Motus** — the word game, with server-side guess validation. Letter states are conveyed by colour
   **and** by non-chromatic relief, so the game is playable without colour perception.

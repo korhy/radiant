@@ -9,6 +9,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\UrlField;
 
 final class AppCrudController extends AbstractCrudController
 {
@@ -22,7 +23,8 @@ final class AppCrudController extends AbstractCrudController
         return [
             TextField::new('slug'),
             TextField::new('label'),
-            TextField::new('route'),
+            TextField::new('route')->setHelp('Symfony route name, for a mini-app hosted here. Leave empty when a URL is set.'),
+            UrlField::new('url')->setHelp('https:// address, for an app hosted elsewhere. Leave empty when a route is set.'),
             TextareaField::new('description'),
             IntegerField::new('position'),
             TextareaField::new('jsonTechStack')->setHelp('[{"name": "Symfony", "category": "Backend"}]'),

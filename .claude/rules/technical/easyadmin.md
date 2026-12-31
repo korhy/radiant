@@ -62,7 +62,7 @@ validation**, not looser parsing — see [backend-php.md](backend-php.md).
   lands on the server filesystem and is **not** in git or the image — see
   [deployment.md](deployment.md).
 - Adding an `App` row through the admin is **not sufficient** on its own: the Stream Deck also needs
-  a matching `templates/components/_icon_<slug>.html.twig` and a real route, or the homepage breaks.
+  a matching `templates/components/_icon_<slug>.html.twig` and a real route (or an external `url`), or the homepage breaks.
   Use `/new-app`, which does the whole set. See [../business/radiant.md](../business/radiant.md).
 
 ## See also
