@@ -33,6 +33,9 @@ class App
     #[Assert\Url(protocols: ['https'], requireTld: true)]
     private ?string $url = null;
 
+    #[ORM\Column(options: ['default' => false])]
+    private bool $underConstruction = false;
+
     #[ORM\Column(nullable: true)]
     private ?int $position = null;
 
@@ -100,6 +103,18 @@ class App
     public function setUrl(?string $url): static
     {
         $this->url = $url;
+
+        return $this;
+    }
+
+    public function isUnderConstruction(): bool
+    {
+        return $this->underConstruction;
+    }
+
+    public function setUnderConstruction(bool $underConstruction): static
+    {
+        $this->underConstruction = $underConstruction;
 
         return $this;
     }

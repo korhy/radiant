@@ -17,12 +17,13 @@ quality on display matters as much as the feature itself.
 - **Admin** (`username`, `roles`, `password`, `email`) — the single login account.
   Implements `UserInterface` + `PasswordAuthenticatedUserInterface`; the provider in
   `security.yaml` resolves on **`username`**, not email.
-- **App** (`slug`, `label`, `route`, `url`, `position`, `description`, + 4 JSON columns `techStack`,
+- **App** (`slug`, `label`, `route`, `url`, `underConstruction`, `position`, `description`, + 4 JSON columns `techStack`,
   `challenges`, `improvements`, `resources`) — one row per tile. Drives both the Stream Deck
   grid and the "Behind the scenes" drawer. `slug` is unique; `position` orders the grid
   (`AppRepository::findAllOrderedByPosition()`); `route` holds a **Symfony route name**, resolved
   with `path()` in Twig; `url` holds the `https://` address of an app hosted elsewhere. Set **exactly
-  one** of the two (`App::validateDestination()`).
+  one** of the two (`App::validateDestination()`). `underConstruction` shows « En construction » on the tile and in the
+  site map.
 - **Experience** (`company`, `position`, `description`, `startDate`, `endDate`, `tags`) —
   a CV entry.
 - **SiteContent** (`aboutText`, `cvFile`/`cvFileName`/`cvOriginalName`, `updatedAt`) — **une seule
