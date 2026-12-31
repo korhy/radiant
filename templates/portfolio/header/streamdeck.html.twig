@@ -7,7 +7,7 @@
                 <span class="h-6 w-6 transition-transform duration-200 group-hover:scale-110" aria-hidden="true">
                     {{ include('components/_icon_' ~ appEntry.slug ~ '.html.twig') }}
                 </span>
-                <span class="text-[10px] font-semibold uppercase tracking-wider leading-none text-center">{{ appEntry.label }}{% if appEntry.url %}<span class="sr-only"> (nouvelle fenêtre)</span>{% endif %}</span>
+                <span class="text-[10px] font-semibold uppercase tracking-wider leading-none text-center">{{ appEntry.label }}{% if appEntry.underConstruction %} <span class="mt-1 block font-normal normal-case tracking-normal">En construction</span>{% endif %}{% if appEntry.url %}<span class="sr-only"> (nouvelle fenêtre)</span>{% endif %}</span>
             </a>
         {% endfor %}
     </div>

@@ -143,6 +143,24 @@ final class PublicRoutesTest extends WebTestCase
         yield 'plan du site' => ['/plan-du-site'];
     }
 
+    public function testAnAppUnderConstructionSaysSo(): void
+    {
+        /** @var EntityManagerInterface $em */
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        $em->persist((new App())
+            ->setSlug('pharenos')
+            ->setLabel('Pharenos')
+            ->setUrl('https://preprod-pharenos.clementboudinel.fr/')
+            ->setUnderConstruction(true)
+            ->setPosition(1));
+        $em->flush();
+
+        $tile = 'a[href="https://preprod-pharenos.clementboudinel.fr/"]';
+
+        self::assertSame('Pharenos En construction (nouvelle fenêtre)', $this->client->request('GET', '/')->filter($tile)->text());
+        self::assertSame('Pharenos (nouvelle fenêtre) (en construction)', $this->client->request('GET', '/plan-du-site')->filter($tile)->ancestors()->first()->text());
+    }
+
     /**
      * @dataProvider provideDestinations
      */

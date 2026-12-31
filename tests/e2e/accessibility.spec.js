@@ -205,8 +205,15 @@ test('the app names fit in their tiles at 320 px', async ({ page }) => {
 
     expect(overflows).toBe(false);
 
-    const external = page.getByRole('link', { name: 'Planning Educ’ (nouvelle fenêtre)' });
-    expect(await external.evaluate((link) => link.scrollWidth > link.clientWidth)).toBe(false);
+    for (const name of ['Planning Educ’ (nouvelle fenêtre)', 'Pharenos En construction (nouvelle fenêtre)']) {
+        const external = page.getByRole('link', { name });
+        expect(
+            await external.evaluate(
+                (link) => link.scrollWidth > link.clientWidth || link.scrollHeight > link.clientHeight,
+            ),
+            name,
+        ).toBe(false);
+    }
 });
 
 for (const [name, path] of PAGES) {
